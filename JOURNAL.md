@@ -1,6 +1,6 @@
 # Project Journal: FrameCoach
 
-**How this journal was written.** Entries for weeks 3 to 5 were reconstructed afterwards from my conversation history with Claude (written Wednesday of week 6, Nov 4, 2026). 
+**How this journal was written.** Entries for weeks 3 to 5 were reconstructed afterwards from my conversation history with Claude (written Wednesday of week 6, Nov 4, 2026). Entries for weeks 7 and 8 were reconstructed on Dec 3, 2026 (week 9), not written week by week. Anything I did not record at the time is marked as such, and anything not done is marked "not done". Thanksgiving week (Nov 23 to 29) is not counted as a course week.
 
 
 ## Week 3 (Oct 12 to 18): From a first idea to a new project direction
@@ -132,3 +132,34 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 - Not supported if the chat assistant handles all 100 photos about as well. In that case I will say so and report that FrameCoach's advantage lies elsewhere (for example measured camera data, stable file references, or time comparison), or that I did not find one.
 - A 20-image upload limit alone does not prove an advantage. It only matters if it makes the task slower or less accurate.
 
+
+## Week 7 (Nov 9 to 15): Chat assistant limit test (reconstructed on Dec 3)
+
+**Status:** the chat-assistant half of the scale test was done in week 7. The FrameCoach half (100+ photos) was not (see week 8). This entry was reconstructed afterwards; exact dates and run details were not recorded at the time.
+
+**Done**
+- Tested how many files the Claude chat assistant accepts. Result: **at most 20 files**. This confirms the limit I had seen in my first attempt and settles the disagreement between the sources I read in week 6 for the setup I used.
+- [TODO: add what I can still recover: number of photos tried, number of batches, exact error text, screenshots (file names in evidence/), plan and model used.]
+
+**What this does and does not show**
+- It confirms the chat assistant needs several uploads for a large collection and has no memory between conversations. [TODO: confirm the memory point was observed in this test and not only assumed.]
+- As I wrote in the plan, a 20-file limit alone does not prove FrameCoach is more useful. That depends on whether the limit makes the task slower or less accurate, and on the timeline comparison, which is still untested.
+
+**Not done from the week 7 plan**
+- Steps 3 to 6 of the plan (same question at 20, 50 and 100 photos; time-change question; FrameCoach on 100 photos; three repeats) are not recorded as done. [TODO: correct this line if some of them were done.]
+
+**Evidence:** [TODO: list files, if any.]
+
+
+## Week 8 (Nov 16 to 22): FrameCoach 100+ photos and history comparison (not done in week 8)
+
+**Status: not done this week.** I planned to run FrameCoach on 100 or more photos and test the history comparison feature, which was built in week 6 but never tested. I did not do this in week 8. [TODO: add the real reason.]
+
+**What was planned**
+- Upload 100+ photos with a wide date range and check that every photo is analyzed, with time and API cost recorded.
+- Test the history comparison: undated photos are counted, periods with too few photos give no trend, the output never says "improved", "better", "worse" or "skill", and the trends match what I see in the photos.
+- Ask the chat assistant the same question about change over time and compare.
+
+**Rescheduled:** moved to week 9 and done there. The result and the actual dates are recorded in the week 9 entry.
+
+**Evidence:** none for this week.
