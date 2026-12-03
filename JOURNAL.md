@@ -318,3 +318,8 @@ I am keeping all ten pairs and scaling the success criterion in advance, instead
 - For context, with a fair coin 8 or more out of 10 happens about 5.5% of the time (56 in 1024), so a result at the threshold would be unlikely by chance for one rater, but it is still one friend and my own choice of pairs.
 - Everything else in the plan stays as written. The photos given to my friend are re-saved at the same size with no file names or camera data, in random order and random left and right positions. I keep the answer key.
 - Added limit: some new photos are tall frames and some old ones are wide, and the references are mostly tall. A friend may pick tall photos partly because of that. Tall frames are part of what the recipe recommends, so this is not a flaw in the test, but it means a "closer to the references" result is partly a result about orientation.
+
+
+**Correction to the recipe test plan (Dec 3): when the new photos were taken**
+
+The plan above says I followed the recipe "on a shoot during the Thanksgiving break". That was wrong. I took the new photos **while travelling**, and the capture dates in the files of my 10 new test photos run from **Nov 12 to Nov 23, 2026** (week 7 to the start of Thanksgiving week), not only the break. The 10 old test photos were taken between Jun 12 and Oct 8, 2026 (one has no date). These dates come from the camera clock, which I now know is on another time zone, so a date can be off by a day. The recipe I followed was therefore one of the Nov 4 recipes, and I travelled for part of weeks 7 and 8. The original text above is left unchanged.
