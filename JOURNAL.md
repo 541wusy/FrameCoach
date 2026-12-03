@@ -135,31 +135,52 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 
 ## Week 7 (Nov 9 to 15): Chat assistant limit test (reconstructed on Dec 3)
 
-**Status:** the chat-assistant half of the scale test was done in week 7. The FrameCoach half (100+ photos) was not (see week 8). This entry was reconstructed afterwards; exact dates and run details were not recorded at the time.
+**Status:** the chat-assistant half of the scale test was done in week 7. The FrameCoach half (100+ photos) was not (see week 8). This entry was reconstructed afterwards. I did not record exact dates, the number of photos used, error text, screenshots, or the plan and model at the time, so I do not claim any of those here.
 
 **Done**
-- Tested how many files the Claude chat assistant accepts. Result: **at most 20 files**. This confirms the limit I had seen in my first attempt and settles the disagreement between the sources I read in week 6 for the setup I used.
-- [TODO: add what I can still recover: number of photos tried, number of batches, exact error text, screenshots (file names in evidence/), plan and model used.]
+- Tested how many files the Claude chat assistant accepts. Result: **at most 20 files**. This confirms the limit I saw in my first attempt, and it settles the disagreement between the sources I read in week 6 for the setup I used.
 
-**What this does and does not show**
-- It confirms the chat assistant needs several uploads for a large collection and has no memory between conversations. [TODO: confirm the memory point was observed in this test and not only assumed.]
-- As I wrote in the plan, a 20-file limit alone does not prove FrameCoach is more useful. That depends on whether the limit makes the task slower or less accurate, and on the timeline comparison, which is still untested.
+**What this shows**
+- A collection of about 100 photos cannot go into the chat assistant in one upload. It needs at least five uploads of 20 (100 / 20 = 5).
+
+**What this does not show**
+- It does not show that the limit makes the answers slower to get or less accurate. As I wrote in the plan, a 20-file limit alone does not prove FrameCoach is more useful.
+- I did not test whether the assistant remembers photos between separate conversations. The claim that it has no long-term memory is still an assumption. I will check it in week 9: upload photos in one chat, open a new chat, and ask about them.
 
 **Not done from the week 7 plan**
-- Steps 3 to 6 of the plan (same question at 20, 50 and 100 photos; time-change question; FrameCoach on 100 photos; three repeats) are not recorded as done. [TODO: correct this line if some of them were done.]
+- I have no record of steps 3 to 6 (the same question at 20, 50 and 100 photos, the question about change over time, FrameCoach on 100 photos, and three repeats), so I treat them as not done.
 
-**Evidence:** [TODO: list files, if any.]
+**What I would do differently**
+- I should have saved a screenshot and the exact error text when the limit appeared. From now on every test gets a screenshot and a note of the date, model and plan at the time it is run.
+
+**Evidence:** none saved from week 7 beyond the result above.
 
 
-## Week 8 (Nov 16 to 22): FrameCoach 100+ photos and history comparison (not done in week 8)
+## Week 8 (Nov 16 to 22): FrameCoach on 100+ photos and history comparison (not done in week 8)
 
-**Status: not done this week.** I planned to run FrameCoach on 100 or more photos and test the history comparison feature, which was built in week 6 but never tested. I did not do this in week 8. [TODO: add the real reason.]
+**Status: not done this week.** I did not run FrameCoach on 100 or more photos, and I did not test the history comparison, which was built in week 6 and never tested. The test is moved to week 9. Its results and real dates will be written in the week 9 entry, not here.
 
-**What was planned**
-- Upload 100+ photos with a wide date range and check that every photo is analyzed, with time and API cost recorded.
-- Test the history comparison: undated photos are counted, periods with too few photos give no trend, the output never says "improved", "better", "worse" or "skill", and the trends match what I see in the photos.
-- Ask the chat assistant the same question about change over time and compare.
+**Test protocol (written now, to be followed in week 9)**
 
-**Rescheduled:** moved to week 9 and done there. The result and the actual dates are recorded in the week 9 entry.
+*Prediction, written before the test:* FrameCoach analyzes every photo of a 100+ photo collection without losing any, and its history comparison gives trends that match what I see in my own photos. The chat assistant cannot do the same in one session.
+
+*Steps*
+1. Choose 100 or more of my own photos that span at least three years, and include at least one photo with no date and one with a wrong date (the 2019 file).
+2. Upload them all to FrameCoach. Record the time, the API cost from the console, and the number of photos done, failed and skipped. Compare the count on screen with the real number of files.
+3. Upload the same files again and check that duplicate detection skips all of them.
+4. Upload 3 to 10 reference photos, ideally not from one shoot, and generate a recipe. Save the recipe file and a screenshot.
+5. Run steps 2 and 4 three times in total, and save the raw output of each run.
+6. Open the history comparison and check:
+   - undated photos are counted and reported;
+   - a period with too few photos gets no trend;
+   - the output never uses the words improve, improvement, better, worse or skill (search the text);
+   - each trend matches what I see when I look through the photos myself;
+   - the 2019-dated file is handled in a way I can explain.
+7. Ask the chat assistant the same question ("how has my style changed over time") and record what it can and cannot use, in particular dates.
+
+*Decided in advance: what counts as support*
+- Supported: every photo is analyzed, and at least most of the trends match my own check, while the chat assistant cannot take the whole set or cannot use the dates.
+- Not supported: photos are lost, trends are mostly wrong, or the chat assistant answers the time question about as well. In that case I will say so.
+- Whatever the result, I will name the confounds that apply: different places, seasons or cameras, my own selection of photos, and Lightroom edits.
 
 **Evidence:** none for this week.
