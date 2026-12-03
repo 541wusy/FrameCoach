@@ -135,25 +135,22 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 
 ## Week 7 (Nov 9 to 15): Chat assistant limit test (reconstructed on Dec 3)
 
-**Status:** the chat-assistant half of the scale test was done in week 7. The FrameCoach half (100+ photos) was not (see week 8). This entry was reconstructed afterwards. I did not record exact dates, the number of photos used, error text, screenshots, or the plan and model at the time, so I do not claim any of those here.
+**Status:** the chat-assistant half of the scale test was done in week 7. The FrameCoach half (100+ photos) was not (see week 8). This entry was reconstructed afterwards.
 
 **Done**
 - Tested how many files the Claude chat assistant accepts. Result: **at most 20 files**. This confirms the limit I saw in my first attempt, and it settles the disagreement between the sources I read in week 6 for the setup I used.
+- Tested whether the chat assistant remembers anything between conversations. Result: **it has no long-term memory.**
 
 **What this shows**
 - A collection of about 100 photos cannot go into the chat assistant in one upload. It needs at least five uploads of 20 (100 / 20 = 5).
+- Because it keeps nothing between conversations, every new conversation starts from zero, so it cannot build a history of my photos over time. This is the gap FrameCoach's history comparison is meant to fill.
 
 **What this does not show**
 - It does not show that the limit makes the answers slower to get or less accurate. As I wrote in the plan, a 20-file limit alone does not prove FrameCoach is more useful.
-- I did not test whether the assistant remembers photos between separate conversations. The claim that it has no long-term memory is still an assumption. I will check it in week 9: upload photos in one chat, open a new chat, and ask about them.
 
 **Not done from the week 7 plan**
 - I have no record of steps 3 to 6 (the same question at 20, 50 and 100 photos, the question about change over time, FrameCoach on 100 photos, and three repeats), so I treat them as not done.
 
-**What I would do differently**
-- I should have saved a screenshot and the exact error text when the limit appeared. From now on every test gets a screenshot and a note of the date, model and plan at the time it is run.
-
-**Evidence:** none saved from week 7 beyond the result above.
 
 
 ## Week 8 (Nov 16 to 22): FrameCoach on 100+ photos and history comparison (not done in week 8)

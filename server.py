@@ -26,8 +26,8 @@ API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 MODEL_FAST = os.environ.get("MODEL_FAST", "claude-haiku-5-5")      # per-photo analysis
 MODEL_STRONG = os.environ.get("MODEL_STRONG", "claude-sonnet-5-5")  # recipe writing
 PORT = int(os.environ.get("PORT", "8000"))
-DAILY_MAX_CALLS = int(os.environ.get("DAILY_MAX_CALLS", "300"))
-PER_MIN_PER_IP = int(os.environ.get("PER_MIN_PER_IP", "60"))
+DAILY_MAX_CALLS = int(os.environ.get("DAILY_MAX_CALLS", "1000"))
+PER_MIN_PER_IP = int(os.environ.get("PER_MIN_PER_IP", "300"))
 MAX_BODY = 4 * 1024 * 1024
 MAX_CONTEXT_CHARS = 120000
 
