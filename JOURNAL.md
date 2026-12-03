@@ -307,3 +307,14 @@ The question the midterm feedback asked me to answer: does following FrameCoach'
 - I designed the recipe, took the new photos on purpose to follow it, and chose the scene types, so there is room for bias. The blind choice and the random draw reduce it but do not remove it.
 - The old and new photos were taken on different days and in different light.
 - "Looks more like the references" is what the recipe aims at. Which photo my friend likes better is reported separately and is not part of the success criterion.
+
+
+**Amendment to the recipe test plan (Dec 3, still before my friend has seen any photos or I have run the comparison)**
+
+The plan above said 5 pairs, drawn at random within 5 scene types. What I actually have is **10 pairs**, with an old photo and a new photo that share the same number (TestOld/1 and TestNew/1, and so on). I assembled these pairs myself; they were not drawn at random. I also noticed, when I checked the pack, that in at least one pair the old and new photos show different places, so the pairs are matched by number and not always by scene. The question therefore changes slightly: it is no longer "did I improve the same kind of scene", but "which photo looks more like the references". The pairs are what I will use; I will not swap pairs after seeing results.
+
+I am keeping all ten pairs and scaling the success criterion in advance, instead of dropping five:
+- **Support:** my friend picks the new photo as closer to the references in at least **8 of the 10** pairs (the same 80% as 4 of 5), and at least 2 of the 3 measured numbers move closer to the references.
+- For context, with a fair coin 8 or more out of 10 happens about 5.5% of the time (56 in 1024), so a result at the threshold would be unlikely by chance for one rater, but it is still one friend and my own choice of pairs.
+- Everything else in the plan stays as written. The photos given to my friend are re-saved at the same size with no file names or camera data, in random order and random left and right positions. I keep the answer key.
+- Added limit: some new photos are tall frames and some old ones are wide, and the references are mostly tall. A friend may pick tall photos partly because of that. Tall frames are part of what the recipe recommends, so this is not a flaw in the test, but it means a "closer to the references" result is partly a result about orientation.
