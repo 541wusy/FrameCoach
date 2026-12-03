@@ -1,0 +1,12 @@
+pair_shown,new_photo_is,friend1_Q1_pick,friend1_Q1_new,friend1_Q2_pick,friend1_Q2_new,friend2_Q1_pick,friend2_Q1_new,friend2_Q2_pick,friend2_Q2_new
+01,B,B,yes,B,yes,B,yes,A,no
+02,A,B,no,B,no,B,no,B,no
+03,A,A,yes,A,yes,A,yes,B,no
+04,B,B,yes,B,yes,B,yes,B,yes
+05,A,B,no,A,yes,A,yes,A,yes
+06,B,B,yes,A,no,B,yes,B,yes
+07,A,A,yes,B,no,A,yes,B,no
+08,B,B,yes,A,no,B,yes,B,yes
+09,B,B,yes,B,yes,B,yes,B,yes
+10,A,A,yes,A,yes,A,yes,A,yes
+TOTAL,,,8,,6,,9,,6

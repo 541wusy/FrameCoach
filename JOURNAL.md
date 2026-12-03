@@ -323,3 +323,25 @@ I am keeping all ten pairs and scaling the success criterion in advance, instead
 **Correction to the recipe test plan (Dec 3): when the new photos were taken**
 
 The plan above says I followed the recipe "on a shoot during the Thanksgiving break". That was wrong. I took the new photos **while travelling**, and the capture dates in the files of my 10 new test photos run from **Nov 12 to Nov 23, 2026** (week 7 to the start of Thanksgiving week), not only the break. The 10 old test photos were taken between Jun 12 and Oct 8, 2026 (one has no date). These dates come from the camera clock, which I now know is on another time zone, so a date can be off by a day. The recipe I followed was therefore one of the Nov 4 recipes, and I travelled for part of weeks 7 and 8. The original text above is left unchanged.
+
+
+**Result of part 2 of the recipe test: blind choice by two friends (Dec 3)**
+
+Two friends, both Booth MBA 2027 students, each looked at the 10 reference photos and then at the 10 anonymous pairs and answered the two questions in the plan. I did not see their answers before I had set the criteria, and I kept the answer key. Their replies are in `evidence/week9_blind_choice_20261203/friends_replies.md` and the scored table is in `results_table.csv` in the same folder.
+
+| | Friend 1 | Friend 2 | Both |
+|---|---|---|---|
+| Q1: new photo picked as looking more like the references | 8 of 10 | 9 of 10 | 17 of 20 |
+| Q2: new photo picked as liked better | 6 of 10 | 6 of 10 | 12 of 20 |
+
+- The criterion I set in advance for this part was at least 8 of 10. Friend 1 met it exactly and friend 2 exceeded it.
+- Both friends picked the new photo in 8 of the 10 pairs. Pair 02 was the only pair where neither did: one friend wrote that the new photo in that pair was "basically just black".
+- The two friends gave the same answer to Q1 in 9 of the 10 pairs, but only 6 of the 10 for Q2. They agreed more on what looks like the references than on what they like.
+- On what they liked better, the new photos were chosen only 12 times out of 20, about even. So the recipe moved my photos toward the look of the references, but this test does not show that people like the new photos more.
+- Their reasons for Q1 mostly name features of the references: framing by branches, arches or trees, warm backlight, warm colour against a cool sky, deep shadows, and small figures that give scale.
+
+**What this result does not show**
+- It is two raters, who are my friends, and ten pairs that I put together myself. Several pairs show different places, so it does not show that the same scene came out better.
+- 8 or more out of 10 by chance has a probability of about 5.5% for one rater, and 17 or more out of 20 about 0.13%. That makes luck an unlikely explanation for the picks, but it does not rule out the effect of my choice of pairs, or of tall frames: many new photos are tall and so are the references.
+- The overall success criterion also needs part 1: at least 2 of 3 measured numbers (brightness, colour richness, share of tall frames) closer to the references. I have not run that yet, so the overall result is not "supported" yet. Part 2 alone is met.
+- I published the answer key together with the results, so these pairs can no longer be used for another blind test.

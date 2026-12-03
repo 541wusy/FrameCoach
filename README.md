@@ -42,7 +42,7 @@ What I have tested (details, screenshots and the full recipes are in [`JOURNAL.m
 
 What I have **not** tested, or only weakly:
 
-* Whether following the recipe makes photos better. I followed it myself while travelling (new photos dated Nov 12 to Nov 23, 2026); I have not yet compared the new photos against the references, and no one else has tested it.
+* Whether following the recipe makes photos better. I followed it myself while travelling (new photos dated Nov 12 to Nov 23, 2026). In a blind choice, two friends picked my new photos as looking more like the references in 8 and 9 of 10 pairs; they liked the new photos better in only 6 of 10 each. The numbers-based comparison against the references is not yet done, and this is two raters and pairs I assembled myself.
 * Only one photographer, one camera set and one collection. Two periods covering about five months, with the recent one a single month.
 * The time-of-day option when it is ticked, on real photos.
 * A photo with a badly wrong date (for example a clock reset to a default year) can still distort the periods.
