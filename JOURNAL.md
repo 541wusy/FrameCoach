@@ -256,6 +256,7 @@ I compared each answer with the five notes from FrameCoach's history section, wh
 - `result/` and `evidence/`: `framecoach-recipe_20261203v2.md` (second run).
 - `evidence/week9_chat_comparison_20261203/`: the full text of answers A and B and a screenshot of each conversation.
 - `result/` and `evidence/`: `framecoach-recipe_20261203v3.md` (third run, after the time-of-day fix).
+- `evidence/week9_browser_tests_20261203/`: the test page output and a screenshot (70 passed, 0 failed, run after the time-of-day change). This also records the result of the validator test page that I had left unrecorded since week 6: the validator rules (reference-settings claims, numbers outside the starting-point field, gear range, unknown photo ids, more than 7 items, and the progress notes) all behave as designed on these cases.
 
 
 **Change made after the comparison (Dec 3)**
@@ -268,7 +269,7 @@ What I changed in the code (`web/lib.js`, `web/app.js`, `web/index.html`):
 - Time of day is now **off by default.** It is analyzed only if I tick a box saying my camera clocks show the local time where I shot.
 - When it is off, the history section and the downloaded recipe card say so in a sentence written by the code: "Time of day was not analyzed: a camera clock often keeps the home time zone...". The profile table shows "not analyzed".
 - Dates are still used to put photos in order and to split them into periods. A time zone offset moves a date by at most one day, which does not matter for periods of months. A badly wrong date (for example a clock reset to a default year) would still distort the periods, and I have not handled that.
-- I added five tests (time of day off by default; dates still split the periods when it is off; morning to night is reported when it is on; the recipe card carries the note only when it is off). All 70 tests pass when run in Node. I have not yet run them in the browser test page.
+- I added five tests (time of day off by default; dates still split the periods when it is off; morning to night is reported when it is on; the recipe card carries the note only when it is off). All 70 tests pass, both when run in Node and in the browser test page (`localhost:8000/tests.html`: "70 passed, 0 failed").
 
 The two recipes saved above (v1 and v2) were made with the old code, so their "morning to night" note should be disregarded.
 

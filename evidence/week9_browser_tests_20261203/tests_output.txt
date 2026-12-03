@@ -1,0 +1,74 @@
+FrameCoach test page output (http://localhost:8000/tests.html), 2026-12-03, after the time-of-day change
+
+PASS  run2 item 2 ("overcast ... as punchy as the references") is NOT a reference-settings claim
+PASS  run2 item 5 (references in one sentence, 24mm and f/5.6 in the next) is NOT a reference-settings claim
+PASS  "references were shot at golden hour" IS a reference-settings claim
+PASS  "reference photos were taken at f/8" IS a reference-settings claim
+PASS  referenceFeature with "backlit" IS a reference-settings claim
+PASS  genuine claim labeled Measured -> validator error
+PASS  genuine claim labeled Inferred -> no such error
+PASS  a clean plain-language item passes the full validator
+PASS  "-0.7 EV" in action is rejected
+PASS  "-0.7 EV" in startingPoint is accepted
+PASS  "1/15 of the frame" in action is rejected
+PASS  percentage in why is rejected
+PASS  missing "why" is rejected
+PASS  600mm outside gear range (24-300mm) without needsNewGear is rejected
+PASS  600mm with needsNewGear is accepted
+PASS  f/1.2 in startingPoint outside aperture range is rejected
+PASS  unknown photo id is rejected
+PASS  missing weakness is rejected
+PASS  nonexistent gapKey is rejected
+PASS  more than 7 items is rejected
+PASS  Inferred is always low
+PASS  Measured, 15 photos / 10 refs -> medium
+PASS  Measured, 25 photos / 10 refs -> high
+PASS  Measured, 6 photos / 3 refs -> low
+PASS  Observed, 15 photos / 10 refs -> medium (never high)
+PASS  Observed with only 3 references -> low
+PASS  id in prose is replaced by file name
+PASS  unknown 8-hex word is left alone
+PASS  no peopleShare gap is produced
+PASS  plain gap text contains no digits
+PASS  "brighter than reference" gap says "lighter"
+PASS  naiveLocal keeps the wall-clock time (no time zone shift)
+PASS  timeline: fewer than 12 dated photos -> not available
+PASS  timeline: photos spanning under 60 days -> not available
+PASS  timeline: photos without a date are counted, not used
+PASS  timeline: 20 photos -> 2 periods, Earlier and Recent
+PASS  timeline: 35 photos -> 3 periods
+PASS  trend: photos got darker and the reference is darker -> direction down, closer
+PASS  trend: more tall frames and the reference is mostly tall -> up, closer
+PASS  trend: small change counts as steady
+PASS  trend: moving away from the reference is reported as further
+PASS  trend: a recurring problem that disappears is "rarer"
+PASS  trend: focal length shift from 35 to 70 is reported
+PASS  plain trend sentence has no digits
+PASS  time of day: off by default, no time-of-day trend
+PASS  time of day: dates still split the photos into periods when it is off
+PASS  time of day: when turned on, morning to night is reported
+PASS  time of day: recipe card says it was not analyzed when off
+PASS  time of day: recipe card has no such note when it is on
+PASS  time-of-day sentence reads naturally
+PASS  plain trend sentence says "darker" and "closer to the references"
+PASS  model view of an unavailable timeline is null
+PASS  model view has no raw numbers in the trend sentences
+PASS  evenSample: 100 photos -> 40, covers first and last in time
+PASS  evenSample: fewer than the limit is returned unchanged
+PASS  progress: a good note passes
+PASS  progress: null is allowed (no timeline)
+PASS  progress: unknown trendKey is rejected
+PASS  progress: "you improved" is rejected
+PASS  progress: "your skill grew" is rejected
+PASS  progress: percentages are rejected
+PASS  progress: unknown example photo is rejected
+PASS  progress: a bad direction is rejected
+PASS  recipe item with a valid basis.trendKey passes
+PASS  recipe item with an unknown basis.trendKey is rejected
+PASS  recipe with a bad progress block is rejected
+PASS  trend confidence: Measured with 30+ photos per period -> high
+PASS  trend confidence: Observed is never high
+PASS  trend confidence: 15 photos per period -> medium
+PASS  trend confidence: fewer than 15 per period -> low
+
+70 passed, 0 failed
