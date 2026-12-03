@@ -205,12 +205,12 @@ This is the test I planned for week 8 and did not run then. It was run on **Dec 
 **What I checked in the output**
 - The words improve, better and worse do not appear anywhere. The word "skill" appears once, in the fixed footnote at the end of the history section ("Photos alone cannot measure skill"). That sentence is written by the code, not by the model, so the model's own wording follows the rule.
 - Each note says whether it moves toward, away from, or neither relative to the references, as designed.
-- I went through my own photos by hand and compared them with the five notes. The notes were correct.
+- I went through my own photos by hand and compared them with the five notes. At first I judged all five correct. Later the same day, the chat assistant comparison made me look again at the time stamps, and I found that the "morning to night" note was wrong: my camera clock keeps another time zone, so photos I took in the daytime in the US are stored with night hours. The other four notes held up. See "Change made after the comparison" below.
 - The numbers I was worried about (for example "-0.7 EV") appear only in the separate "starting point" lines, which are labelled "a rule of thumb, not measured". This is the fix from week 6 and it held.
 
 **What the result shows and what it does not show**
 - It shows FrameCoach can take a collection of 100 photos in a single upload and analyze every one in under a minute. The chat assistant takes at most 20 files at a time and keeps nothing between conversations (week 7), so it cannot do this in one session and cannot build a history across sessions.
-- It shows the history comparison runs end to end, produces notes in the form I specified, and that in this run the notes matched my own photos.
+- It shows the history comparison runs end to end, produces notes in the form I specified, and that in this run four of the five notes matched my own photos (the fifth, time of day, was an artifact of my camera clock).
 - It shows duplicate detection works at this size: a second upload of the same 100 photos was skipped completely.
 - The two periods cover only about five months of 2026, and the recent period is a single month (October). The trends therefore compare two short windows, so they say little about how my photography changed over a longer time.
 - The first recipe was a single run. I repeated it once the same day (see "Second run" below).
@@ -232,26 +232,41 @@ I generated the recipe a second time from the same photos and references. The fi
 
 I uploaded 20 of my photos to the chat assistant (model shown in the app: Sonnet 5.5) and asked how my style changed over time. Prompt A was a plain question. Prompt B gave it the same rules as FrameCoach (describe changes only, cite file names, separate what it reads from what it guesses, say so if it cannot answer). I did not tell it FrameCoach's findings. The full answers are in `evidence/week9_chat_comparison_20261203/`. Both saw only 20 of my 100 photos, because of the 20-file limit.
 
-I compared each answer with the five notes from FrameCoach's history section, which I had already checked by hand against my photos and found correct.
+I compared each answer with the five notes from FrameCoach's history section, which I had checked by hand against my photos. Four were correct; the time-of-day note turned out to be wrong because of my camera clock (see below).
 
-| Note (checked by hand) | FrameCoach | Chat A (plain) | Chat B (rules) |
+| Note | FrameCoach | Chat A (plain) | Chat B (rules) |
 |---|---|---|---|
 | More tall frames recently | Yes | Not mentioned | Not mentioned |
 | Recent photos are lighter | Yes | Not mentioned | Said the later group looks darker (a guess), the opposite |
 | Colour richness unchanged | Yes | Implied a change (heavy grading early, natural later) | Implied a change (stronger grading later) |
-| Morning to night | Yes | Could not read dates, not addressed | Could not establish; found the Sony clock unreliable |
+| Morning to night | Said yes, but wrong: a time zone artifact | Could not read dates, not addressed | Could not establish; correctly warned the Sony clock looked unreliable |
 | Small subjects persist | Yes | Yes ("small figures in big space") | Not mentioned |
 
 - **Chat A** could not see dates and said so. It guessed the order from file-name prefixes (RXM first, then DSC, then IMG). That conflicts with the dates B read from the files (IMG_1062 is from June 12, IMG_0397 from October 8) and with FrameCoach, which lists RXM files as examples of the recent period. A did warn that its order might be wrong. Its writing was fluent and confident, and it gave seven general-sounding suggestions, several of which did not rest on any measured data.
 - **Chat B** followed the rules well: it separated what it read from what it guessed, cited file names, listed what it could not answer, and gave advice tied to real exposure values. It also noticed something FrameCoach does not: two Sony timestamps look wrong (one image of a train interior in daylight is stamped 02:04, and a Lightroom time is earlier than the capture time).
 - **B could read camera data from only 4 of the 20 files.** It said the other 16 had no EXIF. But FrameCoach shows camera data for at least one of those files (DSC00682.jpg: 79 mm, f/5.6, ISO 100). So the metadata was lost in the chat upload, not in my file. FrameCoach reads it in the browser from the original file before resizing. This is a structural difference, not a difference in how well the prompt was written.
-- **A possible problem for FrameCoach:** B's finding that the Sony clock may be wrong means FrameCoach's "morning to night" note could partly come from a clock error. This does not show the note is wrong, but FrameCoach does not warn about unreliable timestamps.
+- **A real problem for FrameCoach:** B's warning that the Sony clock looked wrong was right. I travel between time zones and my camera clock keeps the other zone, so FrameCoach's "morning to night" note was an artifact. It trusted the hour in the time stamp and gave it a high confidence. B, which could not rely on the stamps, said so, and FrameCoach did not.
 
 **What this comparison shows and does not show**
-- With 20 photos and the same detailed rules, the chat assistant produced an honest, well-structured answer, as I found in week 6. Its answer was much weaker on the actual trends: by my count it matched 1 of the 5 checked notes (A) or none (B), and it contradicted two of them.
+- With 20 photos and the same detailed rules, the chat assistant produced an honest, well-structured answer, as I found in week 6. Its answer was much weaker on the actual trends: by my count it matched 1 of the 4 reliable notes (A) or none (B), and it contradicted two of them.
 - The advantage here comes from things the chat assistant cannot do: analyze all 100 photos, read the camera data and dates from the original files with code, and compute the trends. It is not a better-written answer.
 - This is one run per prompt with one set of 20 photos that I chose. The 20-photo sample is itself part of the reason the chat assistant did worse, so this is a comparison at the size the chat assistant allows, not a test of its best case.
 
 **Evidence**
 - `result/` and `evidence/`: `framecoach-recipe_20261203v2.md` (second run).
 - `evidence/week9_chat_comparison_20261203/`: the full text of answers A and B and a screenshot of each conversation.
+
+
+**Change made after the comparison (Dec 3)**
+
+The comparison exposed two things.
+1. **A strength of FrameCoach.** The chat assistant loses the camera data when photos are uploaded (it read it from only 4 of 20 files), while FrameCoach reads it in the browser from the original file before anything is resized. Having the real camera data is what makes the gear advice and the lens range possible.
+2. **A weakness of FrameCoach.** It relied too much on the time stamp. The hour of day in a photo comes from the camera clock, which has no time zone, and mine is set to another one. So the "time of day" trend was wrong, and the recipe stated it with high confidence.
+
+What I changed in the code (`web/lib.js`, `web/app.js`, `web/index.html`):
+- Time of day is now **off by default.** It is analyzed only if I tick a box saying my camera clocks show the local time where I shot.
+- When it is off, the history section and the downloaded recipe card say so in a sentence written by the code: "Time of day was not analyzed: a camera clock often keeps the home time zone...". The profile table shows "not analyzed".
+- Dates are still used to put photos in order and to split them into periods. A time zone offset moves a date by at most one day, which does not matter for periods of months. A badly wrong date (for example a clock reset to a default year) would still distort the periods, and I have not handled that.
+- I added five tests (time of day off by default; dates still split the periods when it is off; morning to night is reported when it is on; the recipe card carries the note only when it is off). All 70 tests pass when run in Node. I have not yet run them in the browser test page.
+
+The two recipes saved above (v1 and v2) were made with the old code, so their "morning to night" note should be disregarded. I have not yet generated a new recipe with the changed code to confirm the note is gone.

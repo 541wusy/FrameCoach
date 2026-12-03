@@ -1,5 +1,5 @@
 import * as db from './db.js';
-import { computeStats, computeGaps, gearRange, orientationOf, validateAnalysis, validateRecipe, recipeToMarkdown, plainGap, confidenceFor, idsToNames, LABEL_TEXT, naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, SKILL_NOTE } from './lib.js';
+import { computeStats, computeGaps, gearRange, orientationOf, validateAnalysis, validateRecipe, recipeToMarkdown, plainGap, confidenceFor, idsToNames, LABEL_TEXT, naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, SKILL_NOTE, TIME_NOTE } from './lib.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -11,6 +11,8 @@ let photos = [], refs = [], recipe = null;
 const live = { skipped: 0, failed: 0 };
 
 // ---------- navigation / notice ----------
+$('#useClock').checked = localStorage.getItem('fc_useClock') === '1';
+$('#useClock').onchange = () => { localStorage.setItem('fc_useClock', $('#useClock').checked ? '1' : '0'); render(); };
 document.querySelectorAll('nav button').forEach((b) => (b.onclick = () => {
   document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('on', p.id === b.dataset.p));
@@ -147,7 +149,7 @@ async function makeRecipe() {
   if (mine.length < 3) return alert('Add at least 3 analyzed photos of your own first (My photos).');
   if (rf.length < 3) return alert('Add at least 3 reference photos.');
   const gaps = computeGaps(mine, rf), gear = gearRange(mine), ids = mine.map((p) => p.id);
-  const tl = timeline(mine, computeStats(rf)), trends = tl.available ? tl.trends : {};
+  const tl = timeline(mine, computeStats(rf), { useTimeOfDay: $('#useClock').checked }), trends = tl.available ? tl.trends : {};
   const MAX_SENT = 40; // keep the model's context small for 100+ photos: send an even sample over time; code still uses all photos
   const ctx = {
     timeline: timelineForModel(tl, mine),
@@ -219,7 +221,7 @@ function renderRecipe() {
   $('#recipeOut').innerHTML = `<h3>The look you're after</h3><div class="card">${esc(recipe.summary)}</div>
     ${recipe.progress ? `<h3>How your photography has changed over time</h3><div class="card">${esc(recipe.progress.summary)}</div>
       ${recipe.progress.changes.map((c) => `<div class="card">${esc(c.text)}<br><span class="lbl ${esc(c.label)}">${esc(LABEL_TEXT[c.label] || c.label)}</span> <span class="mut">${esc(c.direction === 'closer' ? 'moving closer to the references' : c.direction === 'further' ? 'moving further from the references' : c.direction === 'steady' ? 'neither toward nor away' : 'in a different direction')} · how sure: ${esc(c.confidence)}${c.examples?.length ? ' · e.g. ' + esc(files(c.examples)) : ''}</span></div>`).join('')}
-      <div class="mut">${esc(SKILL_NOTE)}</div>` : recipe.timelineNote ? `<h3>How your photography has changed over time</h3><div class="card mut">${esc(recipe.timelineNote)}</div>` : ''}
+      <div class="mut">${esc(SKILL_NOTE)}</div>${recipe.timeline?.timeOfDay === 'off' ? `<div class="mut">${esc(TIME_NOTE)}</div>` : ''}` : recipe.timelineNote ? `<h3>How your photography has changed over time</h3><div class="card mut">${esc(recipe.timelineNote)}</div>` : ''}
     <h3>What holds your photos back</h3><div class="card">${esc(recipe.weakness.text)} <span class="mut">(${esc(files(recipe.weakness.photoIds))})</span></div>
     ${recipe.flagged.length ? `<div class="card bad">Validator warnings:<ul>${recipe.flagged.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
     <h3>Try this on your next shoot</h3>
@@ -232,7 +234,7 @@ function renderRecipe() {
 }
 
 function renderTimeline() {
-  const tl = timeline(photos, null);
+  const tl = timeline(photos, null, { useTimeOfDay: $('#useClock').checked });
   if (!tl.available) return `<h3>Change over time</h3><p class="mut">Not available yet: ${esc(tl.reason)}.${tl.undated ? ` ${tl.undated} photo(s) have no capture date.` : ''}</p>`;
   const f = (v, d = 2) => (v == null ? 'n/a' : v.toFixed(d));
   return `<h3>Change over time</h3><p class="mut">Photos sorted by the date in their EXIF and split into ${tl.periods.length} equal groups. Camera clocks can be wrong, so check the dates.${tl.undated ? ` ${tl.undated} photo(s) without a date are left out.` : ''}</p>
@@ -241,7 +243,7 @@ function renderTimeline() {
     <tr><td>Brightness / colour richness (0 to 1)</td>${tl.periods.map((p) => `<td>${f(p.lum)} / ${f(p.sat)}</td>`).join('')}</tr>
     <tr><td>Tall (vertical) frames</td>${tl.periods.map((p) => `<td>${Math.round(p.vertical * 100)}%</td>`).join('')}</tr>
     <tr><td>Typical focal length (35mm eq.)</td>${tl.periods.map((p) => `<td>${p.focal ? Math.round(p.focal) + ' mm' : 'n/a'}</td>`).join('')}</tr>
-    <tr><td>Most common time of day</td>${tl.periods.map((p) => `<td>${esc(p.topHour || 'n/a')}</td>`).join('')}</tr>
+    <tr><td>Most common time of day</td>${tl.periods.map((p) => `<td>${esc(tl.timeOfDay === 'off' ? 'not analyzed' : p.topHour || 'n/a')}</td>`).join('')}</tr>
     <tr><td>Main camera</td>${tl.periods.map((p) => `<td>${esc(p.topCamera || 'n/a')}</td>`).join('')}</tr></table>
     <ul>${Object.values(tl.trends).map((t) => `<li>${esc(plainTrend(t, tl))}</li>`).join('')}</ul>`;
 }

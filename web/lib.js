@@ -134,7 +134,10 @@ const day = (t) => Date.parse(String(t).slice(0, 10));
 
 // Splits dated photos into 2 (fewer than 30 photos) or 3 periods of equal size and compares first vs last.
 // Returns { available:false, reason } when the data cannot support a fair comparison.
-export function timeline(photos, refStats = null) {
+// opts.useTimeOfDay (default false): the hour of day comes from the camera clock, which often keeps the home time zone
+// when the user travels, so it is only analyzed when the user confirms the clocks show local time. Dates still order the photos.
+export function timeline(photos, refStats = null, opts = {}) {
+  const useTime = !!opts.useTimeOfDay;
   const dated = photos.filter((p) => p.takenAt && p.colorStats).sort((a, b) => (a.takenAt < b.takenAt ? -1 : 1));
   const undated = photos.length - dated.length;
   if (dated.length < MIN_DATED) return { available: false, undated, reason: `only ${dated.length} photos have a date (need ${MIN_DATED})` };
@@ -145,7 +148,7 @@ export function timeline(photos, refStats = null) {
     const part = dated.slice(Math.floor((i * dated.length) / k), Math.floor(((i + 1) * dated.length) / k));
     const n = part.length, start = part[0].takenAt.slice(0, 10), end = part.at(-1).takenAt.slice(0, 10);
     const avgOf = (f) => { const v = part.map((p) => p.colorStats?.[f]).filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
-    const hours = count(part.map((p) => hourBucket(p.takenAt)).filter(Boolean));
+    const hours = useTime ? count(part.map((p) => hourBucket(p.takenAt)).filter(Boolean)) : {};
     const cams = count(part.map((p) => p.exif?.Model).filter(Boolean));
     const themeCount = {}; part.forEach((p) => weaknessThemes(p).forEach((t) => (themeCount[t] = (themeCount[t] || 0) + 1)));
     return {
@@ -174,7 +177,7 @@ export function timeline(photos, refStats = null) {
     const d = lr - er, steady = Math.abs(d) < 0.15;
     trends[`weak:${t}`] = { key: `weak:${t}`, theme: t, early: er, late: lr, steady, direction: steady ? 'steady' : d < 0 ? 'rarer' : 'more common', toward: null, basis: 'Observed' };
   }
-  return { available: true, undated, spanDays: span, periods, trends, minPeriodN: Math.min(...periods.map((p) => p.n)) };
+  return { available: true, undated, spanDays: span, periods, trends, timeOfDay: useTime ? 'on' : 'off', minPeriodN: Math.min(...periods.map((p) => p.n)) };
 }
 
 // Plain-language sentence for a trend. No numbers except the period names/dates.
@@ -214,6 +217,8 @@ export function evenSample(items, max) {
 }
 
 // Code writes this caveat; the model is not trusted to remember it.
+// Code writes this too, when time of day was left out.
+export const TIME_NOTE = 'Time of day was not analyzed: a camera clock often keeps the home time zone, so the hour stored in a photo can be wrong. Dates are still used to put your photos in order.';
 export const SKILL_NOTE = 'Photos alone cannot measure skill. This section only shows how your habits changed and whether the problems the AI notices have become more or less common.';
 
 const ENUM = (v, list) => list.includes(v);
@@ -322,6 +327,7 @@ export function recipeToMarkdown(recipe, refNames) {
     L.push(`## How your photography has changed over time`, recipe.progress.summary, '');
     (recipe.progress.changes || []).forEach((c) => L.push(`- ${c.text}`, `  - Moving ${c.direction === 'closer' ? 'closer to' : c.direction === 'further' ? 'further from' : c.direction === 'steady' ? 'neither toward nor away from' : 'in a different direction from'} the references · based on: ${LABEL_TEXT[c.label] || c.label} · how sure: ${c.confidence}${c.examples?.length ? ` · e.g. ${files(c.examples)}` : ''}`));
     L.push('', `*${SKILL_NOTE}*`, '');
+    if (recipe.timeline?.timeOfDay === 'off') L.push(`*${TIME_NOTE}*`, '');
   } else if (recipe.timelineNote) L.push(`## How your photography has changed over time`, recipe.timelineNote, '');
   L.push(`## Try this on your next shoot`);
   recipe.items.forEach((it, i) => {

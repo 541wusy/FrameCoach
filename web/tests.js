@@ -1,5 +1,5 @@
 import { validateRecipe, claimsRefSettings, confidenceFor, idsToNames, plainGap, computeGaps,
-  naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, validateProgress } from './lib.js';
+  naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, validateProgress, recipeToMarkdown, TIME_NOTE } from './lib.js';
 
 // Open http://localhost:8000/tests.html while server.py is running. The page title becomes "ALL PASS" or "FAIL".
 const out = document.getElementById('out');
@@ -92,6 +92,14 @@ t('trend: moving away from the reference is reported as further', timeline(Array
 t('trend: a recurring problem that disappears is "rarer"', tl.trends['weak:subject too small']?.direction === 'rarer');
 t('trend: focal length shift from 35 to 70 is reported', timeline(Array.from({ length: 20 }, (_, i) => mkPhoto(i, { focal: i < 10 ? 35 : 70 })), ref).trends['trend:focal']?.direction === 'longer');
 t('plain trend sentence has no digits', Object.values(tl.trends).every((x) => !/\d/.test(plainTrend(x, tl))));
+// Time of day comes from the camera clock, which can be in another time zone, so it is off unless the user turns it on.
+const clockPhotos = Array.from({ length: 20 }, (_, i) => ({ ...mkPhoto(i), takenAt: dateAt(i).replace('T10', i < 10 ? 'T08' : 'T23') }));
+const tlOff = timeline(clockPhotos, ref), tlOn = timeline(clockPhotos, ref, { useTimeOfDay: true });
+t('time of day: off by default, no time-of-day trend', tlOff.timeOfDay === 'off' && !tlOff.trends['trend:timeOfDay'] && tlOff.periods.every((p) => p.topHour === null));
+t('time of day: dates still split the photos into periods when it is off', tlOff.available && tlOff.periods.length === 2);
+t('time of day: when turned on, morning to night is reported', tlOn.timeOfDay === 'on' && tlOn.trends['trend:timeOfDay']?.from === 'morning' && tlOn.trends['trend:timeOfDay']?.to === 'night');
+t('time of day: recipe card says it was not analyzed when off', recipeToMarkdown({ createdAt: 'x', profileBasis: { photoCount: 1 }, summary: 's', weakness: { text: 'w', photoIds: [] }, progress: { summary: 'p', changes: [] }, timeline: tlOff, items: [] }, []).includes(TIME_NOTE));
+t('time of day: recipe card has no such note when it is on', !recipeToMarkdown({ createdAt: 'x', profileBasis: { photoCount: 1 }, summary: 's', weakness: { text: 'w', photoIds: [] }, progress: { summary: 'p', changes: [] }, timeline: tlOn, items: [] }, []).includes(TIME_NOTE));
 t('time-of-day sentence reads naturally', /mostly around midday; recently it is mostly in the late afternoon or evening/.test(plainTrend({ key: 'trend:timeOfDay', from: 'midday', to: 'late afternoon or evening' }, tl)));
 t('plain trend sentence says "darker" and "closer to the references"', /darker/.test(plainTrend(tl.trends['trend:meanLuminance'], tl)) && /closer to the references/.test(plainTrend(tl.trends['trend:meanLuminance'], tl)));
 t('model view of an unavailable timeline is null', timelineForModel({ available: false }, []) === null);
