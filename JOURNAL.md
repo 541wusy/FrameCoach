@@ -255,6 +255,7 @@ I compared each answer with the five notes from FrameCoach's history section, wh
 **Evidence**
 - `result/` and `evidence/`: `framecoach-recipe_20261203v2.md` (second run).
 - `evidence/week9_chat_comparison_20261203/`: the full text of answers A and B and a screenshot of each conversation.
+- `result/` and `evidence/`: `framecoach-recipe_20261203v3.md` (third run, after the time-of-day fix).
 
 
 **Change made after the comparison (Dec 3)**
@@ -269,4 +270,15 @@ What I changed in the code (`web/lib.js`, `web/app.js`, `web/index.html`):
 - Dates are still used to put photos in order and to split them into periods. A time zone offset moves a date by at most one day, which does not matter for periods of months. A badly wrong date (for example a clock reset to a default year) would still distort the periods, and I have not handled that.
 - I added five tests (time of day off by default; dates still split the periods when it is off; morning to night is reported when it is on; the recipe card carries the note only when it is off). All 70 tests pass when run in Node. I have not yet run them in the browser test page.
 
-The two recipes saved above (v1 and v2) were made with the old code, so their "morning to night" note should be disregarded. I have not yet generated a new recipe with the changed code to confirm the note is gone.
+The two recipes saved above (v1 and v2) were made with the old code, so their "morning to night" note should be disregarded.
+
+**Check of the fix: third recipe (v3)**
+
+After the change I generated the recipe a third time from the same 100 photos and 10 references, with the time-of-day box left unticked (`framecoach-recipe_20261203v3.md`).
+- The "morning to night" note is gone. The history section now has five notes: more tall frames (closer to the references), lighter recent photos (further from them), colour richness unchanged, small subjects unchanged, and empty or dull skies unchanged.
+- The sentence written by the code appears under the history section: "Time of day was not analyzed: a camera clock often keeps the home time zone, so the hour stored in a photo can be wrong. Dates are still used to put your photos in order."
+- The other notes keep the same direction and confidence as in v1 and v2, so removing the time-of-day analysis did not disturb the rest of the history comparison.
+- The word "skill" appears once, in the fixed footnote written by the code, as before. "Improve", "better" and "worse" do not appear.
+- This confirms the fix for this set of photos only. I have not tested the case where the box is ticked on real photos, only on the test data.
+
+**Why this bug matters (written Dec 3, after fixing it).** FrameCoach produced a confident, wrong finding because it trusted a time stamp that has no time zone. I only found it because I compared against another tool, and the chat assistant's cautious answer pointed at the clock. The fix does not make the analysis smarter; it stops the app from claiming something it cannot know, which is the same principle as the week 6 fix where the model had presented guessed exposure numbers as measured.
