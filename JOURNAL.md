@@ -213,8 +213,45 @@ This is the test I planned for week 8 and did not run then. It was run on **Dec 
 - It shows the history comparison runs end to end, produces notes in the form I specified, and that in this run the notes matched my own photos.
 - It shows duplicate detection works at this size: a second upload of the same 100 photos was skipped completely.
 - The two periods cover only about five months of 2026, and the recent period is a single month (October). The trends therefore compare two short windows, so they say little about how my photography changed over a longer time.
-- This is one run. I have not repeated it, so I cannot say how stable the recipe is from run to run.
+- The first recipe was a single run. I repeated it once the same day (see "Second run" below).
 
 **Evidence**
-- `result/framecoach-recipe_20261203.md` and `evidence/framecoach-recipe_20261203.md`: the full recipe.
+- `result/framecoach-recipe_20261203v1.md` and `evidence/framecoach-recipe_20261203v1.md`: the full recipe from the first run.
 - `evidence/week9_scale_test_20261203/`: four screenshots (analysis in progress with 98 of 100 done, analysis finished with 100 of 100 done, the 10 reference photos, and the second upload with 100 already seen).
+
+
+**Second run of the recipe (same 100 photos, same 10 references), Dec 3**
+
+I generated the recipe a second time from the same photos and references. The first is `framecoach-recipe_20261203v1.md`, the second `framecoach-recipe_20261203v2.md` (the v1/v2 in the file names are runs on this date, not prompt versions; both used recipe-v4 with Sonnet 5.5).
+- **History section:** the five notes in v1 reappear in v2 with the same direction and the same confidence (more tall frames, lighter recent photos, colour richness unchanged, morning to night, small subjects unchanged). v2 added a sixth note: empty or dull skies still show up about as often as before.
+- **Advice items:** both runs gave seven. Six of the seven ideas repeat: shoot upright frames; expose a little darker (both at about -0.7 EV); wait for low warm side light for richer colour; use warm lights against the blue sky at dusk; step closer to small subjects; keep the sky to a narrow band. One item is only in v1 (a puddle reflection on a rainy street) and one only in v2 (use leaves or an arch to frame the edge of the scene).
+- **One inconsistency:** the dusk item was labelled "A guess, low" in v1 and "From your photo data, high" in v2, for essentially the same advice and the same measured gap (dominant colours). So the confidence of an item can change between runs.
+- Two runs is still a small number, so this shows the recipe is fairly stable here, not that it always is.
+
+**Comparison with the chat assistant, same day (Dec 3)**
+
+I uploaded 20 of my photos to the chat assistant (model shown in the app: Sonnet 5.5) and asked how my style changed over time. Prompt A was a plain question. Prompt B gave it the same rules as FrameCoach (describe changes only, cite file names, separate what it reads from what it guesses, say so if it cannot answer). I did not tell it FrameCoach's findings. The full answers are in `evidence/week9_chat_comparison_20261203/`. Both saw only 20 of my 100 photos, because of the 20-file limit.
+
+I compared each answer with the five notes from FrameCoach's history section, which I had already checked by hand against my photos and found correct.
+
+| Note (checked by hand) | FrameCoach | Chat A (plain) | Chat B (rules) |
+|---|---|---|---|
+| More tall frames recently | Yes | Not mentioned | Not mentioned |
+| Recent photos are lighter | Yes | Not mentioned | Said the later group looks darker (a guess), the opposite |
+| Colour richness unchanged | Yes | Implied a change (heavy grading early, natural later) | Implied a change (stronger grading later) |
+| Morning to night | Yes | Could not read dates, not addressed | Could not establish; found the Sony clock unreliable |
+| Small subjects persist | Yes | Yes ("small figures in big space") | Not mentioned |
+
+- **Chat A** could not see dates and said so. It guessed the order from file-name prefixes (RXM first, then DSC, then IMG). That conflicts with the dates B read from the files (IMG_1062 is from June 12, IMG_0397 from October 8) and with FrameCoach, which lists RXM files as examples of the recent period. A did warn that its order might be wrong. Its writing was fluent and confident, and it gave seven general-sounding suggestions, several of which did not rest on any measured data.
+- **Chat B** followed the rules well: it separated what it read from what it guessed, cited file names, listed what it could not answer, and gave advice tied to real exposure values. It also noticed something FrameCoach does not: two Sony timestamps look wrong (one image of a train interior in daylight is stamped 02:04, and a Lightroom time is earlier than the capture time).
+- **B could read camera data from only 4 of the 20 files.** It said the other 16 had no EXIF. But FrameCoach shows camera data for at least one of those files (DSC00682.jpg: 79 mm, f/5.6, ISO 100). So the metadata was lost in the chat upload, not in my file. FrameCoach reads it in the browser from the original file before resizing. This is a structural difference, not a difference in how well the prompt was written.
+- **A possible problem for FrameCoach:** B's finding that the Sony clock may be wrong means FrameCoach's "morning to night" note could partly come from a clock error. This does not show the note is wrong, but FrameCoach does not warn about unreliable timestamps.
+
+**What this comparison shows and does not show**
+- With 20 photos and the same detailed rules, the chat assistant produced an honest, well-structured answer, as I found in week 6. Its answer was much weaker on the actual trends: by my count it matched 1 of the 5 checked notes (A) or none (B), and it contradicted two of them.
+- The advantage here comes from things the chat assistant cannot do: analyze all 100 photos, read the camera data and dates from the original files with code, and compute the trends. It is not a better-written answer.
+- This is one run per prompt with one set of 20 photos that I chose. The 20-photo sample is itself part of the reason the chat assistant did worse, so this is a comparison at the size the chat assistant allows, not a test of its best case.
+
+**Evidence**
+- `result/` and `evidence/`: `framecoach-recipe_20261203v2.md` (second run).
+- `evidence/week9_chat_comparison_20261203/`: the full text of answers A and B and a screenshot of each conversation.
