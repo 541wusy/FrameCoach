@@ -155,7 +155,7 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 
 ## Week 8 (Nov 16 to 22): FrameCoach on 100+ photos and history comparison (not done in week 8)
 
-**Status: not done this week.** I did not run FrameCoach on 100 or more photos, and I did not test the history comparison, which was built in week 6 and never tested. The test is moved to week 9. Its results and real dates will be written in the week 9 entry, not here.
+**Status: not done this week.** I did not run FrameCoach on 100 or more photos, and I did not test the history comparison, which was built in week 6 and never tested. **Reason:** I was travelling for part of weeks 7 and 8 (the capture dates of my new test photos run from Nov 12 to Nov 23), so I did not get to it. The test is moved to week 9. Its results and real dates will be written in the week 9 entry, not here.
 
 **Test protocol (written now, to be followed in week 9)**
 
