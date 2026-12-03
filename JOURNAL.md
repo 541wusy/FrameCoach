@@ -283,3 +283,27 @@ After the change I generated the recipe a third time from the same 100 photos an
 - This confirms the fix for this set of photos only. I have not tested the case where the box is ticked on real photos, only on the test data.
 
 **Why this bug matters (written Dec 3, after fixing it).** FrameCoach produced a confident, wrong finding because it trusted a time stamp that has no time zone. I only found it because I compared against another tool, and the chat assistant's cautious answer pointed at the clock. The fix does not make the analysis smarter; it stops the app from claiming something it cannot know, which is the same principle as the week 6 fix where the model had presented guessed exposure numbers as measured.
+
+
+**Recipe test: plan and success criteria (written on Dec 3, before running the comparison and before my friend sees any photos)**
+
+The question the midterm feedback asked me to answer: does following FrameCoach's shooting advice actually help someone take photos that look more like the references? I followed the shooting recipe myself on a shoot during the Thanksgiving break (the Dec 3 recipes above did not exist yet, so I used the recipe I had then, one of the Nov 4 recipes in `result/`). I have not yet compared the new photos with my old ones, and no one else has seen them. The results entry will name which recipe version I followed and which recipe items I did and did not manage to do.
+
+*Prediction:* my new photos look more like the reference photos than my older photos of similar scenes.
+
+*Part 1: my own comparison*
+- Item by item: for each recipe item, did I do it, which new photos came from it, and did the change the item predicted show up (yes, no, cannot tell). Items I could not do are recorded with the reason.
+- With code: upload the new photos on their own and compare their brightness, colour richness and share of tall frames with the same numbers for my earlier 100 photos and for the references. This measures "closer to the references by the numbers". It does not measure whether the photos are better.
+
+*Part 2: blind choice by a friend*
+- I choose 5 scene types, and from each one old photo and one new photo of a similar scene. The two photos are picked by a random draw within each scene type, not by me looking for the best-looking ones. The selection is made once and not repeated.
+- File names and camera data are removed, the photos get random codes, and the left and right positions are randomised, so nothing shows which photo is new. I keep the answer key.
+- My friend is shown the reference photos and does not know which photos are new, what the recipe said, or what I expect. For each pair, my friend picks the photo that looks more like the references. Then, as a separate question, my friend says which photo they like better.
+
+*What I decide in advance counts as support:* my friend picks the new photo as closer to the references in at least 4 of the 5 pairs, and at least 2 of the 3 measured numbers (brightness, colour richness, tall-frame share) moved closer to the references. Anything less is reported as not supported. I report the result in either case.
+
+*What I know already about the limits of this test:*
+- One friend and five pairs is too small for a statistical claim. Four out of five can happen by chance with a fair coin, so a good result would be a first observation, not proof.
+- I designed the recipe, took the new photos on purpose to follow it, and chose the scene types, so there is room for bias. The blind choice and the random draw reduce it but do not remove it.
+- The old and new photos were taken on different days and in different light.
+- "Looks more like the references" is what the recipe aims at. Which photo my friend likes better is reported separately and is not part of the success criterion.
