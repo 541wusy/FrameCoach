@@ -181,3 +181,38 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 - Whatever the result, I will name the confounds that apply: different places, seasons or cameras, my own selection of photos, and Lightroom edits.
 
 **Evidence:** none for this week.
+
+
+## Week 9 (Nov 30 to Dec 6, in progress; last updated Thursday Dec 3): The 100+ photo test and the history comparison
+
+This is the test I planned for week 8 and did not run then. It was run on **Dec 3, 2026**, in week 9. The week 8 entry above stays as written.
+
+**Done**
+- Uploaded 100 of my own photos to FrameCoach in one go and added 10 reference photos (IMG_5070, IMG_5071 and IMG_5281 to IMG_5288).
+- Result of the upload: **all 100 photos were analyzed, 0 failed.** The page first showed "100 photos, 98 done, 2 analyzing, 0 failed" and then "100 photos, 100 done, 0 analyzing, 0 failed". The whole analysis took less than a minute.
+- Generated a recipe from the 100 photos and 10 references (recipe-v4, Sonnet 5.5). Its output includes the history comparison I built in week 6 and had not tested until now.
+
+**What the recipe's history section said**
+- It split my photos into two periods, "Earlier (2026-06 to 2026-07)" and "Recent (2026-10 to 2026-10)", and wrote five notes:
+  1. More tall (vertical) frames now, which is closer to the references.
+  2. Recent photos are lighter and airier, which is further from the darker references.
+  3. Richness of colour has not changed, and the references are still richer.
+  4. Shooting moved from mostly morning to mostly night, which is a different direction from the references.
+  5. Subjects that are too small in the frame still appear about as often as before.
+- The recipe also gave seven things to try on the next shoot, each tied to named photos of mine. One of them (the dusk idea) is labelled "A guess" with low confidence because it rests only on how the references look.
+
+**What I checked in the output**
+- The words improve, better and worse do not appear anywhere. The word "skill" appears once, in the fixed footnote at the end of the history section ("Photos alone cannot measure skill"). That sentence is written by the code, not by the model, so the model's own wording follows the rule.
+- Each note says whether it moves toward, away from, or neither relative to the references, as designed.
+- The numbers I was worried about (for example "-0.7 EV") appear only in the separate "starting point" lines, which are labelled "a rule of thumb, not measured". This is the fix from week 6 and it held.
+
+**What the result shows and what it does not show**
+- It shows FrameCoach can take a collection of 100 photos in a single upload and analyze every one in under a minute. The chat assistant takes at most 20 files at a time and keeps nothing between conversations (week 7), so it cannot do this in one session and cannot build a history across sessions.
+- It shows the history comparison runs end to end and produces notes in the form I specified.
+- It does not show that the notes are true. I have not yet gone through my photos one by one to see whether, for example, my recent photos really are lighter or really were taken at night.
+- The two periods cover only about five months of 2026, and the recent period is a single month (October). The trends therefore compare two short windows. "Morning to night" could come from a few outings rather than a change in habit, or from a wrong camera clock, and I have not checked either.
+- This is one run. I have not repeated it, so I cannot say how stable the recipe is from run to run.
+
+**Evidence**
+- `result/framecoach-recipe_20261203.md` and `evidence/framecoach-recipe_20261203.md`: the full recipe.
+- `evidence/week9_scale_test_20261203/`: three screenshots (analysis in progress with 98 of 100 done, analysis finished with 100 of 100 done, and the 10 reference photos).
