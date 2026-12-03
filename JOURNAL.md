@@ -345,3 +345,33 @@ Two friends, both Booth MBA 2027 students, each looked at the 10 reference photo
 - 8 or more out of 10 by chance has a probability of about 5.5% for one rater, and 17 or more out of 20 about 0.13%. That makes luck an unlikely explanation for the picks, but it does not rule out the effect of my choice of pairs, or of tall frames: many new photos are tall and so are the references.
 - The overall success criterion also needs part 1: at least 2 of 3 measured numbers (brightness, colour richness, share of tall frames) closer to the references. I have not run that yet, so the overall result is not "supported" yet. Part 2 alone is met.
 - I published the answer key together with the results, so these pairs can no longer be used for another blind test.
+
+
+**Result of part 1 of the recipe test: the numbers (Dec 3)**
+
+I ran the 10 old test photos (`TestOld`) and the 10 new test photos (`TestNew`) through FrameCoach separately, each time on its own and with the same 10 references and the time-of-day box unticked. The two recipes are in `result/` and `evidence/` as `framecoach-recipe_20261203old.md` and `framecoach-recipe_20261203new.md`, with the Profile and recipe screenshots in `evidence/week9_recipe_test_20261203/`.
+
+| Measured by the code | Old 10 | New 10 | The references |
+|---|---|---|---|
+| Brightness (0 to 1) | 0.417 | 0.347 | darker than the old set (flagged as a gap for the old set; not flagged for the new set) |
+| Colour richness (0 to 1) | 0.342 | 0.384 | richer than both (flagged as a gap for both) |
+| Tall (vertical) frames | 6 of 10 | 8 of 10 | mostly tall (flagged as a gap for the old set; not flagged for the new set) |
+| Gaps FrameCoach reports against the references | 5 | 3 | |
+
+- **All three numbers moved toward the references**: the new photos are darker, richer in colour and more often tall than the old ones. The criterion I set in advance was at least 2 of 3, so this part is met with 3 of 3.
+- The two gaps that disappeared for the new set, brightness and tall frames, are the two things the recipe asked for most clearly: turn the camera upright and expose a little darker. The colour gap shrank but is still there (the new set is still paler than the references), which matches the "pale or flat colours" weakness in the new recipe.
+- A new gap appeared for the new set: it shows more "landscape" than the references. The new recipe turns that into advice to put a clear subject closer in the frame.
+- The app does not display the reference values. I recomputed them myself with the same method: roughly 0.30 for brightness, 0.42 for colour richness and 9 of 10 tall. My recomputation matched the app for brightness and for the share of tall frames and was about 0.02 lower for colour richness, so I use these reference figures only as a rough guide and rely on the app's own gap messages.
+- Change over time could not be shown for either set: the old set has 8 dated photos and the new set 10, and the app needs 12.
+
+**Overall result of the recipe test**
+
+Both parts of the criterion I wrote before running anything are met:
+1. Blind choice: both friends picked the new photo as looking more like the references in at least 8 of 10 pairs (8 and 9).
+2. Measured numbers: 3 of 3 moved toward the references (needed: 2 of 3).
+
+So the prediction, that my new photos look more like the reference photos than my older photos, is supported under the criteria I set in advance. I am treating it as a first, small observation and not as proof that the recipe works:
+- Two friends and ten pairs I assembled myself; ten photos in each set, compared by their averages.
+- The new photos were taken on purpose to follow the recipe by the person who built it, and the old and new photos were taken on different days, places and light. Many new photos are tall, as are the references.
+- "More like the references" is not "better". The friends liked the new photos better in only 12 of 20 choices, about even.
+- The recipe I followed was one of the Nov 4 recipes, not the later ones in `result/`.
