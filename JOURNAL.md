@@ -190,6 +190,7 @@ This is the test I planned for week 8 and did not run then. It was run on **Dec 
 **Done**
 - Uploaded 100 of my own photos to FrameCoach in one go and added 10 reference photos (IMG_5070, IMG_5071 and IMG_5281 to IMG_5288).
 - Result of the upload: **all 100 photos were analyzed, 0 failed.** The page first showed "100 photos, 98 done, 2 analyzing, 0 failed" and then "100 photos, 100 done, 0 analyzing, 0 failed". The whole analysis took less than a minute.
+- Uploaded the same 100 photos a second time. The page showed "100 photos · 100 done · 0 analyzing · 0 failed · 100 already seen (last upload)", so duplicate detection recognized all 100 and nothing was analyzed twice.
 - Generated a recipe from the 100 photos and 10 references (recipe-v4, Sonnet 5.5). Its output includes the history comparison I built in week 6 and had not tested until now.
 
 **What the recipe's history section said**
@@ -204,15 +205,16 @@ This is the test I planned for week 8 and did not run then. It was run on **Dec 
 **What I checked in the output**
 - The words improve, better and worse do not appear anywhere. The word "skill" appears once, in the fixed footnote at the end of the history section ("Photos alone cannot measure skill"). That sentence is written by the code, not by the model, so the model's own wording follows the rule.
 - Each note says whether it moves toward, away from, or neither relative to the references, as designed.
+- I went through my own photos by hand and compared them with the five notes. The notes were correct.
 - The numbers I was worried about (for example "-0.7 EV") appear only in the separate "starting point" lines, which are labelled "a rule of thumb, not measured". This is the fix from week 6 and it held.
 
 **What the result shows and what it does not show**
 - It shows FrameCoach can take a collection of 100 photos in a single upload and analyze every one in under a minute. The chat assistant takes at most 20 files at a time and keeps nothing between conversations (week 7), so it cannot do this in one session and cannot build a history across sessions.
-- It shows the history comparison runs end to end and produces notes in the form I specified.
-- It does not show that the notes are true. I have not yet gone through my photos one by one to see whether, for example, my recent photos really are lighter or really were taken at night.
-- The two periods cover only about five months of 2026, and the recent period is a single month (October). The trends therefore compare two short windows. "Morning to night" could come from a few outings rather than a change in habit, or from a wrong camera clock, and I have not checked either.
+- It shows the history comparison runs end to end, produces notes in the form I specified, and that in this run the notes matched my own photos.
+- It shows duplicate detection works at this size: a second upload of the same 100 photos was skipped completely.
+- The two periods cover only about five months of 2026, and the recent period is a single month (October). The trends therefore compare two short windows, so they say little about how my photography changed over a longer time.
 - This is one run. I have not repeated it, so I cannot say how stable the recipe is from run to run.
 
 **Evidence**
 - `result/framecoach-recipe_20261203.md` and `evidence/framecoach-recipe_20261203.md`: the full recipe.
-- `evidence/week9_scale_test_20261203/`: three screenshots (analysis in progress with 98 of 100 done, analysis finished with 100 of 100 done, and the 10 reference photos).
+- `evidence/week9_scale_test_20261203/`: four screenshots (analysis in progress with 98 of 100 done, analysis finished with 100 of 100 done, the 10 reference photos, and the second upload with 100 already seen).
