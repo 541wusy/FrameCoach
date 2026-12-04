@@ -3,6 +3,48 @@
 **How this journal was written.** Entries for weeks 3 to 5 were reconstructed afterwards from my conversation history with Claude (written Wednesday of week 6, Nov 4, 2026). Entries for weeks 7 and 8 were reconstructed on Dec 3, 2026 (week 9), not written week by week. Anything I did not record at the time is marked as such, and anything not done is marked "not done". Thanksgiving week (Nov 23 to 29) is not counted as a course week.
 
 
+## One-page summary (written Dec 3, 2026, week 9)
+
+**What FrameCoach is.** A web app for hobbyist photographers. You upload your photos and a few reference photos you admire. Code reads the camera data and measures brightness, colour and frame shape; a vision model describes each photo; the app writes a short "shooting recipe" of things to try on the next shoot, each tied to named photos of mine, and shows how my photos changed over time. Rule of the design: code measures, the model interprets, and the app does not claim what it cannot know.
+
+**How the project went**
+
+| Weeks | What happened |
+|---|---|
+| 3 | Dropped my first idea (StartLine, a race finder) after asking where the AI actually is. Moved to photo coaching after a chat assistant could analyze only 8 of my 135 photos. Wrote proposal and spec v1; found that my claim "nobody tracks habits over time" was wrong. |
+| 4 | Spec v2; Claude Code built a first demo and, without asking, replaced my planned stack. |
+| 5 | Exams, no progress. |
+| 6 | First real runs. Found "no camera data" on every photo (a silent error), truncated output, and numbers the model had guessed shown as measured. Three recipe versions. Compared with a chat assistant: it clearly beat an unguided request, but not a well-prompted one. |
+| 7 | Confirmed the chat assistant takes at most 20 files and keeps nothing between conversations. |
+| 8 | Not done (I was travelling). Moved to week 9. |
+| 9 | 100-photo test, history comparison, comparison with the chat assistant, a time zone bug found and fixed, and a test of whether following the recipe changes my photos. |
+
+**Main results (all details and evidence below)**
+- **Scale:** 100 photos uploaded at once, all 100 analyzed, 0 failed, in under a minute. Uploading the same 100 again: all 100 recognized as already seen.
+- **History comparison:** worked end to end. Four of five notes held up when I checked my photos; the fifth ("morning to night") was wrong.
+- **Against a chat assistant (20 photos, the most it allows):** it matched 1 of the 4 reliable notes with a plain question and none with FrameCoach's rules. It also lost the camera data on upload (read from 4 of 20 files), which FrameCoach reads from the original file. Its answer was well written, and its caution about the time stamps was right.
+- **Does the recipe change my photos?** I followed an earlier recipe while travelling. Two friends (Booth MBA 2027) blindly picked my new photo as looking more like the references in 8 and 9 of 10 pairs. FrameCoach's own numbers moved toward the references on all 3 measures and its reported gaps fell from 5 to 3. Both met the criteria I wrote before testing. They liked the new photos better in only 12 of 20 choices.
+
+**Failures that taught me something**
+- A silent `catch` hid an error and looked like "no data". Diagnose before changing settings.
+- Asking for long structured output needs a length budget.
+- Tightening the rules fixed the guessed numbers (they now go in a separate "starting point" field, and code, not the model, sets the confidence), but the next recipe became more general and lost a useful point.
+- **The time stamp bug (week 9):** FrameCoach told me, with high confidence, that I had moved from morning to night shooting. My camera clock keeps another time zone, so that was an artifact. I only noticed because another tool was more cautious. Time of day is now off by default.
+
+**Who decided what**
+- I decided: the change of project; web app with no accounts; reference coaching as the main feature; to add a change-over-time feature; to test the product against a chat assistant at 100 photos; to test whether following the recipe changes my photos, using two friends and my own numbers. I worked out that my camera's time zone caused the time-of-day error and asked for the change.
+- Claude suggested or built: the competitor research (I accepted its conclusion), the code and tests, the design of the history comparison, the "time of day off by default" fix, the blind-test design and its criteria written in advance (and the later scaling to ten pairs), and the scripts that prepared the test pairs. In week 4 Claude Code changed my planned stack without asking.
+
+**What I have not verified**
+- Whether following the recipe makes photos *better*, only more like the references. Two raters, ten pairs I assembled myself, pairs not always the same scene.
+- The planned three-year span: my photos cover about five months, and I did not test how undated or wrongly dated photos are handled.
+- The time-of-day option when switched on, on real photos.
+- Whether other photographers would use the advice (no interviews yet).
+
+**Where things are:** `evidence/` (screenshots, recipes, chat answers, test output, blind-choice replies), `result/` (recipe outputs), `snapshots/` (earlier code and prompts), `docs/` (specs). Entries for weeks 3 to 5 and 7 to 8 were reconstructed afterwards and are marked as such.
+
+---
+
 ## Week 3 (Oct 12 to 18): From a first idea to a new project direction
 
 **Done**
