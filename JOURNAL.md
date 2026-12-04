@@ -95,7 +95,7 @@
 
 **Did not work / concerns**
 
-* The computer had no Node installed, so Claude Code replaced the planned React and TypeScript stack with plain JavaScript and a Python server. My specification said to ask before changing the stack, and it did not ask. *\[Decide and write here whether you accept this or want to port it later.]*
+* The computer had no Node installed, so Claude Code replaced the planned React and TypeScript stack with plain JavaScript and a Python server. My specification said to ask before changing the stack, and it did not ask.
 * The validator checks focal length, aperture, and reference settings by keyword matching, which is weaker than a real meaning check. Since my main promise is that the app never invents settings, this is a risk to test.
 * Only the server startup was confirmed. Image analysis and recipe generation have no# Project Journal: FrameCoach
 
@@ -126,7 +126,7 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 - The reference photos have consecutive file numbers, so they may come from a single shoot. If so, differences like "darker and more vertical" may reflect that shoot, not a style I can learn from. I have not resolved this.
 
 **Comparison with a general chat assistant (15 photos, 10 references, one run each)**
-- Condition A was a plain request. Condition B gave the chat assistant the same rules as FrameCoach. [Confirm who designed these two prompts; I believe Claude Code did and I ran them.]
+- Condition A was a plain request. Condition B gave the chat assistant the same rules as FrameCoach.
 - A did not use file names and presented guesses about the references as facts. B followed the rules about as well as FrameCoach run 3.
 - FrameCoach found two gaps that B missed (vertical frames and colour), both measured by code, and it used my actual lens range. B gave a sharper diagnosis of my main weakness, covered more of my photos, and covered topics FrameCoach did not (depth of field, empty sky).
 - Conclusion for now: at this size, FrameCoach clearly beats an unguided request but does not clearly beat a well-prompted chat assistant. This rests on one run per condition, so it is a first result, not a finding.
@@ -142,7 +142,7 @@ The mid-quarter update instructions came out toward the end of the week, but I w
 - Whether results repeat: each recipe was run once under changing settings, so I cannot yet separate the effect of the changes from randomness.
 
 **Decisions**
-- Based on my feedback, Claude Code changed the recipe to plain language, limited advice to things done while shooting, and removed the "share of photos with people" measure. *[Paste your original message to Claude Code here as evidence of your own judgment.]*
+- Based on my feedback, Claude Code changed the recipe to plain language, limited advice to things done while shooting, and removed the "share of photos with people" measure.
 - I decided to run the scale test in week 7 rather than now, because the update is due Saturday and the checks above come first.
 
 **Next (this week)**
