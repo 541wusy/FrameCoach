@@ -147,5 +147,13 @@ t('recipe card never shows internal field names', !/meanLuminance|meanSaturation
 t('steady direction no longer reads "neither toward nor away"', directionText('steady') === 'staying about the same' && !/neither toward nor away/.test(cardWith(tlSummerAutumn)));
 t('card wording for a steady note', cardWith(tlSameMonths, [], [{ text: 'n', direction: 'steady', label: 'Measured', confidence: 'high' }]).includes('Staying about the same'));
 
+// ---- Added Dec 12, 2026 after a second experiment on the hosted sample set (see JOURNAL.md) ----
+t('direction wording: a note about the user\'s own photos is not described as "a way the references do not show"', directionText('different') === 'a change in your own photos, not compared with the references' && !/do not show/.test(directionText('different')));
+t('direction wording: unknown value falls back to the same plain sentence', directionText('whatever') === directionText('different'));
+t('card wording for a note not compared with the references', cardWith(tlSameMonths, [], [{ text: 'n', direction: 'different', label: 'Observed', confidence: 'low' }]).includes('A change in your own photos, not compared with the references'));
+const cardPending = (n) => recipeToMarkdown({ createdAt: 'x', profileBasis: { photoCount: 7, stillAnalyzing: n }, summary: 's', weakness: { text: 'w', photoIds: [] }, progress: null, items: [] }, ['a.jpg']);
+t('card says how many photos were still being analyzed when the recipe was made', cardPending(8).includes('(8 more were still being analyzed when this was generated.)'));
+t('card has no such note when everything was finished', !/still being analyzed/.test(cardPending(0)) && !/still being analyzed/.test(cardPending(undefined)));
+
 out.textContent += `\n${pass} passed, ${fail} failed\n`;
 document.title = fail ? 'FAIL' : 'ALL PASS';

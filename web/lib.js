@@ -245,7 +245,7 @@ export function plainKey(k) {
 }
 
 // How a note's direction is worded for the reader (steady used to read "neither toward nor away", which a reader could not parse).
-export const DIRECTION_TEXT = { closer: 'moving closer to the references', further: 'moving further from the references', steady: 'staying about the same', different: 'changing in a way the references do not show' };
+export const DIRECTION_TEXT = { closer: 'moving closer to the references', further: 'moving further from the references', steady: 'staying about the same', different: 'a change in your own photos, not compared with the references' };
 export const directionText = (d) => DIRECTION_TEXT[d] || DIRECTION_TEXT.different;
 
 // Code writes this caveat; the model is not trusted to remember it.
@@ -351,7 +351,7 @@ export function recipeToMarkdown(recipe, refNames) {
   const nm = recipe.photoNames || {};
   const files = (ids) => ids.map((id) => nm[id] || id).join(', ');
   const L = [`# FrameCoach shooting recipe`, '', `Created: ${recipe.createdAt}`,
-    `Built from ${recipe.profileBasis.photoCount} of your photos and ${refNames.length} reference photos.`,
+    `Built from ${recipe.profileBasis.photoCount} of your photos and ${refNames.length} reference photos.${recipe.profileBasis.stillAnalyzing ? ` (${recipe.profileBasis.stillAnalyzing} more were still being analyzed when this was generated.)` : ''}`,
     `References: ${refNames.join(', ') || 'n/a'}`, `Prompt version: ${recipe.promptVersion || 'n/a'}`, '',
     `## The look you're after`, recipe.summary, '', `## What holds your photos back`,
     `${recipe.weakness.text} (photos: ${files(recipe.weakness.photoIds)})`, ''];

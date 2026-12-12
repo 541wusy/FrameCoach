@@ -148,6 +148,11 @@ async function makeRecipe() {
   const rf = refs.filter((r) => r.status === 'done');
   if (mine.length < 3) return alert('Add at least 3 analyzed photos of your own first (My photos).');
   if (rf.length < 3) return alert('Add at least 3 reference photos.');
+  // Photos still being analyzed are left out of the recipe. Say so, and let the user wait or go on.
+  const pending = photos.filter((p) => p.status === 'analyzing').length + refs.filter((r) => r.status === 'analyzing').length;
+  if (pending && !confirm(`${pending} photo(s) are still being analyzed. A recipe made now only uses the ${mine.length} of your photos and ${rf.length} references that are finished.
+
+Press OK to generate anyway, or Cancel to wait for the rest.`)) return;
   const gaps = computeGaps(mine, rf), gear = gearRange(mine), ids = mine.map((p) => p.id);
   const tl = timeline(mine, computeStats(rf), { useTimeOfDay: $('#useClock').checked }), trends = tl.available ? tl.trends : {};
   const MAX_SENT = 40; // keep the model's context small for 100+ photos: send an even sample over time; code still uses all photos
@@ -181,7 +186,7 @@ async function makeRecipe() {
       it.action = fix(it.action); it.why = fix(it.why); if (it.startingPoint) it.startingPoint = fix(it.startingPoint);
       it.confidence = it.basis.trendKey && trends[it.basis.trendKey] ? trendConfidence(trends[it.basis.trendKey].basis, tl.minPeriodN) : confidenceFor(it.label, mine.length, rf.length);
     });
-    recipe = { id: uid(), createdAt: new Date().toISOString(), referenceNames: rf.map((r) => r.name), photoNames: names, profileBasis: { photoCount: mine.length, referenceCount: rf.length, sentToModel: Math.min(mine.length, MAX_SENT) }, gaps, timeline: tl, timelineNote: tl.available ? '' : `Not shown: ${tl.reason}.`, promptVersion: out.version, flagged: errs, schemaVersion: 1, ...r };
+    recipe = { id: uid(), createdAt: new Date().toISOString(), referenceNames: rf.map((r) => r.name), photoNames: names, profileBasis: { photoCount: mine.length, referenceCount: rf.length, sentToModel: Math.min(mine.length, MAX_SENT), stillAnalyzing: pending }, gaps, timeline: tl, timelineNote: tl.available ? '' : `Not shown: ${tl.reason}.`, promptVersion: out.version, flagged: errs, schemaVersion: 1, ...r };
     await db.put('recipes', recipe);
     $('#recipeStatus').textContent = errs.length ? 'Done, with validator warnings.' : 'Done.';
   } catch (e) { $('#recipeStatus').textContent = 'Failed: ' + e.message; }

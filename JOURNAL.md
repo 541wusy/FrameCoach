@@ -493,3 +493,24 @@ So the prediction, that my new photos look more like the reference photos than m
 * **Not verified.** The new prompt rule is untested: I have not generated a recipe with it. A rule in a prompt can fail quietly, so the check is to generate recipes on the sample set and read them for contradictions. Until that is done, I am not claiming the contradiction is fixed.
 * **Deliberately not changed.** Seven tips at most (one reader wanted two or three); the item that was too specific (it was already labeled a guess); the Hasselblad and zoom comment (cannot reproduce); references that look edited and RAW editing (these are limits of the idea, not bugs; the summary says so). Each of these would need a new test and I would rather keep the tested behavior.
 
+## Week 10, second experiment on the fixed version (Dec 12)
+
+**What I ran.** After the Dec 11 changes I generated two recipes on the hosted app with the built-in sample set (15 example photos, 5 reference photos), to see the new version working. Recipe `20261211v1` was deliberate: I pressed **Generate recipe** early, while only 7 of the 15 photos had been analyzed, to see what the app does with half a set. Recipe `20261211v2` was made after all 15 were done. Both are in `result/`. I read both cards with Claude and checked each Dec 11 change against them.
+
+**What worked, checked on the cards**
+
+* No internal field names on either card; the evidence lines say "overall brightness", "colour richness", "share of tall frames", "dominant colours", and `how often "autumn" appears`.
+* A note that did not change now reads "Staying about the same".
+* The time-of-year note appeared on v2 (earlier period June to August, recent period October) and, correctly, not on v1, which had no timeline.
+* Confidence followed the code rule: all "low" for the 7-photo run, some "medium" for the 15-photo run.
+* **Contradictory tips:** none in either recipe, and each tip said which situation it applied to (for example "on hazy days, move in on something close; on sunny days, expose for the sky"). Two recipes are a small sample, and I do not know how often a contradiction appeared before the rule, so I am not claiming the rule is what prevented it.
+
+**Two small things the experiment turned up, both fixed on Dec 12**
+
+1. **A wording problem in my own Dec 11 change.** When I replaced "in a different direction" I wrote "changing in a way the references do not show". On v2 it sat under notes such as "hazy light shows up in more of your recent photos", which have nothing to do with the references, so it read oddly. Notes that are about the user's own photos and not compared with the references now say "a change in your own photos, not compared with the references".
+2. **Generating too early gave no warning.** v1 was built from 7 of 15 photos, and nothing on the page said so. Now, if photos are still being analyzed when the button is pressed, the app asks whether to generate anyway or wait, and the recipe card records "N more were still being analyzed when this was generated". Generating early is still allowed, since that is how v1 was made.
+
+**Tests.** 5 new automatic tests; 85 pass (70, then 80, now 85). Run in Node with a stub for the page; I have not yet opened `/tests.html` in a browser and I have not yet seen the new early-generation prompt in a browser.
+
+**A correction.** The Dec 11 commit message says feedback from "five photographers"; it was three.
+
