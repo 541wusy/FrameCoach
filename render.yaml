@@ -1,0 +1,18 @@
+# Render Blueprint: Render reads this file from the GitHub repo and (re)deploys on every push to main.
+services:
+  - type: web
+    name: framecoach
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true            # every push to main goes live by itself
+    buildCommand: echo "no dependencies to install"
+    startCommand: python server.py
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false             # set once in the Render dashboard; never stored in GitHub
+      - key: DAILY_MAX_CALLS
+        value: "1500"           # spending cap for the public demo
+      - key: PER_MIN_PER_IP
+        value: "120"

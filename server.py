@@ -28,6 +28,7 @@ MODEL_STRONG = os.environ.get("MODEL_STRONG", "claude-sonnet-5-5")  # recipe wri
 PORT = int(os.environ.get("PORT", "8000"))
 DAILY_MAX_CALLS = int(os.environ.get("DAILY_MAX_CALLS", "1000"))
 PER_MIN_PER_IP = int(os.environ.get("PER_MIN_PER_IP", "300"))
+TRUST_PROXY = bool(os.environ.get("PORT")) or os.environ.get("TRUST_PROXY") == "1"  # hosted = behind a proxy
 MAX_BODY = 4 * 1024 * 1024
 MAX_CONTEXT_CHARS = 120000
 
@@ -176,7 +177,11 @@ class Handler(SimpleHTTPRequestHandler):
         n = int(self.headers.get("content-length") or 0)
         if n > MAX_BODY:
             return self._json(413, {"error": "Payload too large"})
-        err = check_limits(self.client_address[0])
+        # Behind a reverse proxy every request comes from the proxy's address; the real client is the
+        # last entry the proxy appended to X-Forwarded-For (earlier entries can be forged by the client).
+        fwd = self.headers.get("x-forwarded-for", "")
+        ip = fwd.split(",")[-1].strip() if (fwd and TRUST_PROXY) else self.client_address[0]
+        err = check_limits(ip)
         if err:
             return self._json(429, {"error": err})
         try:
@@ -191,5 +196,7 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     if not API_KEY:
         print("WARNING: ANTHROPIC_API_KEY not set (see .env.example)", file=sys.stderr)
-    print(f"FrameCoach on http://localhost:{PORT}  models: {MODEL_FAST} / {MODEL_STRONG}")
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    # Hosted platforms (Render etc.) set PORT and need 0.0.0.0; locally we stay on 127.0.0.1.
+    HOST = os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+    print(f"FrameCoach on http://{HOST}:{PORT}  models: {MODEL_FAST} / {MODEL_STRONG}")
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

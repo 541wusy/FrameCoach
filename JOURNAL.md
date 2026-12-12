@@ -417,3 +417,27 @@ So the prediction, that my new photos look more like the reference photos than m
 - The new photos were taken on purpose to follow the recipe by the person who built it, and the old and new photos were taken on different days, places and light. Many new photos are tall, as are the references.
 - "More like the references" is not "better". The friends liked the new photos better in only 12 of 20 choices, about even.
 - The recipe I followed was one of the Nov 4 recipes, not the later ones in `result/`.
+
+
+## Week 10 (Dec 7 to 13, in progress; started Friday Dec 11): Making the project a working public link
+
+**Why this week's work exists.** The professor's feedback on submissions: a link must open a *working* project. An HTML file or a source repository is not one, and graders will not compile or install anything. The workflow itself (not just the screens) must run for them, and any special inputs or API keys the project needs must be provided. FrameCoach so far ran only with `python server.py` on my own computer with my own API key, so as submitted it would have failed that test. I decided to host it publicly.
+
+**Done (Dec 11)**
+
+* Read the final-project rubric and compared it with the repository. Gaps found: no 3 to 5 page summary, no walkthrough video, no single-folder Drive submission, no hosted link, and the rubric's evaluation, approach and real-world-readiness criteria need to be written up in the summary.
+* **Decision (mine): host on Render, deploying automatically from GitHub.** Reasons: the app needs a server that holds the API key, so GitHub Pages (static files only) cannot run it; the API key must not be in the browser or the repository. I wanted "what I change on GitHub is what is live" with no manual upload step. Claude suggested Render and explained the free-tier sleep behaviour (the first visit after about 15 idle minutes takes roughly 30 to 60 seconds); I accepted it.
+* Cloned the latest repository (the older local `framecoach` folder was out of date and not a git repository) and changed it locally:
+  * `server.py`: listens on all addresses when the host provides a `PORT` (still 127.0.0.1 locally); reads the visitor's real address from `X-Forwarded-For` behind the host's proxy, so the per-IP rate limit counts visitors separately instead of treating everyone as one.
+  * `render.yaml`: Render blueprint with auto-deploy on every push to `main`, and a daily call cap as a spending limit. The API key is set in Render's dashboard and is never stored in GitHub.
+  * `.gitignore` (keeps `.env` out of the repository) and `.env.example`.
+  * "Load sample photos and references" button, so a grader with no photos can run the whole workflow through the real pipeline (real model calls). Reads `web/sample/manifest.json`.
+* **Not published, on purpose:** my ten reference images are screenshots from another platform, with watermarks and other people's account names. I will not put them in a public repository.\n* **Decision (mine): the public sample set is only my own photos.** I made a TestPublic folder with 15 example photos and 5 reference photos (my own November travel photos standing in as references). Claude checked the contact sheets for clear faces and found none. Copies in the repository were resized to 1600 px, GPS removed, other camera data kept so the pipeline still has real EXIF. Two example photos have no capture date (a camera file and a WeChat export), which also exercises the undated-photo case.\n* Checked locally that the server serves the page, the sample manifest and the sample images, and answers the model route with an error when no key is set. Not yet run end to end with a key.
+
+**Not done yet (as of this entry)**
+
+* The Render service is not created and nothing is deployed, so there is no public link yet. Changes are local and not pushed.
+* Not yet tested: the hosted version, the sample button, behaviour after the server sleeps.
+* Still to do for the final: 3 to 5 page summary, decision log for weeks 7 to 10, video, Drive folder.
+
+**Lesson so far:** I had tested the product's quality carefully but not whether a stranger could open it. "Works on my computer" was never defined as a success criterion; it is now.

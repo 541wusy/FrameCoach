@@ -188,6 +188,27 @@ async function makeRecipe() {
   $('#makeRecipe').disabled = false; render();
 }
 
+// ---------- sample data (so a reviewer without photos can run the whole workflow) ----------
+async function loadSample() {
+  const btn = $('#loadSample'), st = $('#sampleStatus');
+  btn.disabled = true; st.textContent = 'Loading sample files…';
+  try {
+    const man = await (await fetch('sample/manifest.json')).json();
+    const grab = async (dir, names) => Promise.all(names.map(async (n) => {
+      const r = await fetch(`sample/${dir}/${encodeURIComponent(n)}`);
+      if (!r.ok) throw new Error(`Missing sample file ${n}`);
+      return new File([await r.blob()], n, { type: 'image/jpeg' });
+    }));
+    const [mine, rf] = [await grab('photos', man.photos), await grab('refs', man.refs)];
+    st.textContent = `Analyzing ${mine.length} photos and ${rf.length} references…`;
+    await handleFiles(rf, 'ref'); await handleFiles(mine, 'user');
+    const failed = [...photos, ...refs].filter((x) => x.status === 'failed').length;
+    st.textContent = failed ? `Done, but ${failed} failed (see the lists). Press Generate recipe if enough succeeded.` : 'Done. Press “Generate recipe”.';
+  } catch (e) { st.textContent = 'Could not load the sample: ' + e.message; }
+  btn.disabled = false;
+}
+$('#loadSample').onclick = loadSample;
+
 function download(name, text, type) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type }));
