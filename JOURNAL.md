@@ -441,3 +441,5 @@ So the prediction, that my new photos look more like the reference photos than m
 * Still to do for the final: 3 to 5 page summary, decision log for weeks 7 to 10, video, Drive folder.
 
 **Lesson so far:** I had tested the product's quality carefully but not whether a stranger could open it. "Works on my computer" was never defined as a success criterion; it is now.
+
+**Update, Dec 11 (later the same day): deployed.** Created the Render service from the blueprint and set the API key in Render's dashboard. Live at https://framecoach.onrender.com. Checked from outside: the page, sample files and test page load (under 2 seconds while awake), and a real photo sent to the live model route came back with a valid description, so the hosted key works. Not yet checked: the full sample run in a browser, and a first visit after the server has slept.
