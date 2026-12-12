@@ -495,7 +495,7 @@ So the prediction, that my new photos look more like the reference photos than m
 
 ## Week 10, second experiment on the fixed version (Dec 12)
 
-**What I ran.** After the Dec 11 changes I generated two recipes on the hosted app with the built-in sample set (15 example photos, 5 reference photos), to see the new version working. Recipe `20261211v1` was deliberate: I pressed **Generate recipe** early, while only 7 of the 15 photos had been analyzed, to see what the app does with half a set. Recipe `20261211v2` was made after all 15 were done. Both are in `result/`. I read both cards with Claude and checked each Dec 11 change against them.
+**What I ran.** After the Dec 11 changes I generated two recipes on the hosted app (https://framecoach.onrender.com) with the built-in sample set (15 example photos, 5 reference photos), to see the new version working. Recipe `20261211v1` was deliberate: I pressed **Generate recipe** early, while only 7 of the 15 photos had been analyzed, to see what the app does with half a set. Recipe `20261211v2` was made after all 15 were done. Both are in `result/`. I read both cards with Claude and checked each Dec 11 change against them.
 
 **What worked, checked on the cards**
 
@@ -510,7 +510,7 @@ So the prediction, that my new photos look more like the reference photos than m
 1. **A wording problem in my own Dec 11 change.** When I replaced "in a different direction" I wrote "changing in a way the references do not show". On v2 it sat under notes such as "hazy light shows up in more of your recent photos", which have nothing to do with the references, so it read oddly. Notes that are about the user's own photos and not compared with the references now say "a change in your own photos, not compared with the references".
 2. **Generating too early gave no warning.** v1 was built from 7 of 15 photos, and nothing on the page said so. Now, if photos are still being analyzed when the button is pressed, the app asks whether to generate anyway or wait, and the recipe card records "N more were still being analyzed when this was generated". Generating early is still allowed, since that is how v1 was made.
 
-**Tests.** 5 new automatic tests; 85 pass (70, then 80, now 85). Run in Node with a stub for the page; I have not yet opened `/tests.html` in a browser and I have not yet seen the new early-generation prompt in a browser.
+**Tests.** 5 new automatic tests; 85 pass (70, then 80, now 85). Run in Node with a stub for the page; I then checked the live site in a browser: the early-generation prompt appears when I press Generate recipe while photos are still being analyzed.
 
 **A correction.** The Dec 11 commit message says feedback from "five photographers"; it was three.
 
