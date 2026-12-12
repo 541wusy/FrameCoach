@@ -1,5 +1,5 @@
 import * as db from './db.js';
-import { computeStats, computeGaps, gearRange, orientationOf, validateAnalysis, validateRecipe, recipeToMarkdown, plainGap, confidenceFor, idsToNames, LABEL_TEXT, naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, SKILL_NOTE, TIME_NOTE } from './lib.js';
+import { computeStats, computeGaps, gearRange, orientationOf, validateAnalysis, validateRecipe, recipeToMarkdown, plainGap, confidenceFor, idsToNames, LABEL_TEXT, naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, SKILL_NOTE, TIME_NOTE, seasonNote, directionText } from './lib.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -241,8 +241,8 @@ function renderRecipe() {
   $('#gapOut').innerHTML = `<details><summary class="mut">The data behind the advice (optional)</summary><table>${g.map((x) => `<tr><td>${esc(plainGap(x))}</td></tr>`).join('')}</table></details>`;
   $('#recipeOut').innerHTML = `<h3>The look you're after</h3><div class="card">${esc(recipe.summary)}</div>
     ${recipe.progress ? `<h3>How your photography has changed over time</h3><div class="card">${esc(recipe.progress.summary)}</div>
-      ${recipe.progress.changes.map((c) => `<div class="card">${esc(c.text)}<br><span class="lbl ${esc(c.label)}">${esc(LABEL_TEXT[c.label] || c.label)}</span> <span class="mut">${esc(c.direction === 'closer' ? 'moving closer to the references' : c.direction === 'further' ? 'moving further from the references' : c.direction === 'steady' ? 'neither toward nor away' : 'in a different direction')} · how sure: ${esc(c.confidence)}${c.examples?.length ? ' · e.g. ' + esc(files(c.examples)) : ''}</span></div>`).join('')}
-      <div class="mut">${esc(SKILL_NOTE)}</div>${recipe.timeline?.timeOfDay === 'off' ? `<div class="mut">${esc(TIME_NOTE)}</div>` : ''}` : recipe.timelineNote ? `<h3>How your photography has changed over time</h3><div class="card mut">${esc(recipe.timelineNote)}</div>` : ''}
+      ${recipe.progress.changes.map((c) => `<div class="card">${esc(c.text)}<br><span class="lbl ${esc(c.label)}">${esc(LABEL_TEXT[c.label] || c.label)}</span> <span class="mut">${esc(directionText(c.direction))} · how sure: ${esc(c.confidence)}${c.examples?.length ? ' · e.g. ' + esc(files(c.examples)) : ''}</span></div>`).join('')}
+      <div class="mut">${esc(SKILL_NOTE)}</div>${seasonNote(recipe.timeline) ? `<div class="mut">${esc(seasonNote(recipe.timeline))}</div>` : ''}${recipe.timeline?.timeOfDay === 'off' ? `<div class="mut">${esc(TIME_NOTE)}</div>` : ''}` : recipe.timelineNote ? `<h3>How your photography has changed over time</h3><div class="card mut">${esc(recipe.timelineNote)}</div>` : ''}
     <h3>What holds your photos back</h3><div class="card">${esc(recipe.weakness.text)} <span class="mut">(${esc(files(recipe.weakness.photoIds))})</span></div>
     ${recipe.flagged.length ? `<div class="card bad">Validator warnings:<ul>${recipe.flagged.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
     <h3>Try this on your next shoot</h3>

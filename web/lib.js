@@ -216,6 +216,38 @@ export function evenSample(items, max) {
   return Array.from({ length: max }, (_, i) => sorted[Math.floor((i * (sorted.length - 1)) / (max - 1))]);
 }
 
+// Months of the year (1-12) covered by a period; a period of a year or more covers all of them.
+function monthsOfYear(start, end) {
+  const [sy, sm] = [+start.slice(0, 4), +start.slice(5, 7)], [ey, em] = [+end.slice(0, 4), +end.slice(5, 7)];
+  const n = (ey - sy) * 12 + (em - sm) + 1;
+  if (n >= 12) return new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  return new Set(Array.from({ length: n }, (_, i) => ((sm - 1 + i) % 12) + 1));
+}
+
+// Added after a user pointed out that a summer batch against an autumn batch may show the season, not their habits.
+// Code decides: only when the earliest and latest periods share no month of the year. Hemisphere-neutral wording on purpose.
+export function seasonNote(tl) {
+  if (!tl?.available || tl.periods.length < 2) return '';
+  const a = tl.periods[0], b = tl.periods.at(-1);
+  const ma = monthsOfYear(a.start, a.end), mb = monthsOfYear(b.start, b.end);
+  if ([...ma].some((m) => mb.has(m))) return '';
+  return `Your ${a.label.split(' (')[0].toLowerCase()} and ${b.label.split(' (')[0].toLowerCase()} photos were taken at different times of year (${a.label}; ${b.label}). Light, weather and what you photograph change through the year, so part of what changed may be the time of year and not your habits.`;
+}
+
+// Plain names for the keys the code uses, so the downloaded card never shows field names such as meanLuminance.
+const KEY_NAMES = { meanLuminance: 'overall brightness', meanSaturation: 'colour richness', verticalShare: 'share of tall frames', dominantColors: 'dominant colours' };
+export function plainKey(k) {
+  const s = String(k || '');
+  if (s.startsWith('trend:')) return KEY_NAMES[s.slice(6)] ? `${KEY_NAMES[s.slice(6)]} over time` : s.slice(6) === 'focal' ? 'typical focal length over time' : s.slice(6) === 'timeOfDay' ? 'time of day' : s.slice(6);
+  if (s.startsWith('weak:')) return `a recurring problem: ${s.slice(5)}`;
+  if (s.startsWith('tag:')) return `how often "${s.slice(4)}" appears`;
+  return KEY_NAMES[s] || s;
+}
+
+// How a note's direction is worded for the reader (steady used to read "neither toward nor away", which a reader could not parse).
+export const DIRECTION_TEXT = { closer: 'moving closer to the references', further: 'moving further from the references', steady: 'staying about the same', different: 'changing in a way the references do not show' };
+export const directionText = (d) => DIRECTION_TEXT[d] || DIRECTION_TEXT.different;
+
 // Code writes this caveat; the model is not trusted to remember it.
 // Code writes this too, when time of day was left out.
 export const TIME_NOTE = 'Time of day was not analyzed: a camera clock often keeps the home time zone, so the hour stored in a photo can be wrong. Dates are still used to put your photos in order.';
@@ -325,13 +357,14 @@ export function recipeToMarkdown(recipe, refNames) {
     `${recipe.weakness.text} (photos: ${files(recipe.weakness.photoIds)})`, ''];
   if (recipe.progress) {
     L.push(`## How your photography has changed over time`, recipe.progress.summary, '');
-    (recipe.progress.changes || []).forEach((c) => L.push(`- ${c.text}`, `  - Moving ${c.direction === 'closer' ? 'closer to' : c.direction === 'further' ? 'further from' : c.direction === 'steady' ? 'neither toward nor away from' : 'in a different direction from'} the references · based on: ${LABEL_TEXT[c.label] || c.label} · how sure: ${c.confidence}${c.examples?.length ? ` · e.g. ${files(c.examples)}` : ''}`));
+    (recipe.progress.changes || []).forEach((c) => L.push(`- ${c.text}`, `  - ${directionText(c.direction).replace(/^./, (x) => x.toUpperCase())} · based on: ${LABEL_TEXT[c.label] || c.label} · how sure: ${c.confidence}${c.examples?.length ? ` · e.g. ${files(c.examples)}` : ''}`));
     L.push('', `*${SKILL_NOTE}*`, '');
+    const sn = seasonNote(recipe.timeline); if (sn) L.push(`*${sn}*`, '');
     if (recipe.timeline?.timeOfDay === 'off') L.push(`*${TIME_NOTE}*`, '');
   } else if (recipe.timelineNote) L.push(`## How your photography has changed over time`, recipe.timelineNote, '');
   L.push(`## Try this on your next shoot`);
   recipe.items.forEach((it, i) => {
-    const basis = it.basis.gapKey ? `difference found in your photo data (${it.basis.gapKey})` : it.basis.trendKey ? `change over time in your photos (${it.basis.trendKey})` : `reference photos: ${it.basis.referenceFeature}`;
+    const basis = it.basis.gapKey ? `difference found in your photo data (${plainKey(it.basis.gapKey)})` : it.basis.trendKey ? `change over time in your photos (${plainKey(it.basis.trendKey)})` : `reference photos: ${it.basis.referenceFeature}`;
     L.push(`- [ ] **${i + 1}.** ${it.action}`, `  - Why: ${it.why || ''}`);
     if (it.startingPoint) L.push(`  - Starting point (a rule of thumb, not measured; try it and adjust): ${it.startingPoint}`);
     L.push(`  - Based on: ${LABEL_TEXT[it.label] || it.label} · how sure: ${it.confidence}${it.needsNewGear ? ' · needs gear you may not have' : ''}`,

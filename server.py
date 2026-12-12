@@ -33,7 +33,7 @@ MAX_BODY = 4 * 1024 * 1024
 MAX_CONTEXT_CHARS = 120000
 
 ANALYZE_VERSION = "analyze-v1"
-RECIPE_VERSION = "recipe-v4"
+RECIPE_VERSION = "recipe-v5"
 
 ANALYZE_SYSTEM = """You describe a single photograph for a photography coaching app. Reply with JSON only, no prose.
 Rules:
@@ -56,6 +56,7 @@ Writing rules:
   - "action": ONE concrete thing to do on the next shoot (where to stand, what to wait for, how to frame, what to look for). Name the situation it applies to, for example "at a lookout on a hazy day". No generic tips like "use the rule of thirds".
   - "why": one plain sentence linking the action to the look of the references.
   - "startingPoint" (optional): a rule-of-thumb value to try first, for example "exposure compensation around -0.7 EV" or "about f/5.6". It is shown to the user as something to try and adjust, not as a measurement. Put ALL numbers about exposure, size or proportion here. Never put numbers in action or why (focal length and aperture from the gear range may appear in action).
+- Items must agree with each other. Never tell the user to seek a condition in one item (for example hazy light) and to avoid the same condition in another. If two items involve opposite conditions, say in each one which situation it applies to.
 - Every action must be something done while shooting. Never suggest editing, filters, presets, post-processing, or changing saturation/vibrance, in editing or in the camera's picture style.
 - Refer to the user's photos by file name in action, why and weakness. Put the ids in userPhotoIds.
 - Every item must have basis.gapKey (EXACTLY one of the provided gap keys), basis.referenceFeature (something observed in the references), and/or basis.trendKey.

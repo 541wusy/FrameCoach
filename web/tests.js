@@ -1,5 +1,5 @@
 import { validateRecipe, claimsRefSettings, confidenceFor, idsToNames, plainGap, computeGaps,
-  naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, validateProgress, recipeToMarkdown, TIME_NOTE } from './lib.js';
+  naiveLocal, timeline, timelineForModel, plainTrend, trendConfidence, evenSample, validateProgress, recipeToMarkdown, TIME_NOTE, seasonNote, plainKey, directionText } from './lib.js';
 
 // Open http://localhost:8000/tests.html while server.py is running. The page title becomes "ALL PASS" or "FAIL".
 const out = document.getElementById('out');
@@ -130,6 +130,22 @@ t('trend confidence: Measured with 30+ photos per period -> high', trendConfiden
 t('trend confidence: Observed is never high', trendConfidence('Observed', 100) === 'medium');
 t('trend confidence: 15 photos per period -> medium', trendConfidence('Measured', 15) === 'medium');
 t('trend confidence: fewer than 15 per period -> low', trendConfidence('Measured', 10) === 'low');
+
+// ---- Added Dec 11, 2026 after feedback from outside photographers (see JOURNAL.md, week 10) ----
+const mkTl = (early, late) => timeline(Array.from({ length: 20 }, (_, i) => ({ ...mkPhoto(i), takenAt: (i < 10 ? early : late) + '-' + String(10 + (i % 10)).padStart(2, '0') + 'T10:00:00' })), ref);
+const tlSummerAutumn = mkTl('2026-06', '2026-10'), tlSameMonths = mkTl('2024-06', '2026-06');
+t('season note: June vs October periods get a note', tlSummerAutumn.available && /different times of year/.test(seasonNote(tlSummerAutumn)));
+t('season note names both periods', seasonNote(tlSummerAutumn).includes('Earlier (') && seasonNote(tlSummerAutumn).includes('Recent ('));
+t('season note: same months of the year in both periods -> no note', tlSameMonths.available && seasonNote(tlSameMonths) === '');
+t('season note: unavailable timeline -> no note', seasonNote({ available: false }) === '' && seasonNote(null) === '');
+const cardWith = (tlx, items = [], changes = []) => recipeToMarkdown({ createdAt: 'x', profileBasis: { photoCount: 1 }, summary: 's', weakness: { text: 'w', photoIds: [] }, progress: { summary: 'p', changes }, timeline: tlx, items }, []);
+t('season note appears on the card when it applies', cardWith(tlSummerAutumn).includes('different times of year'));
+t('season note is absent from the card when it does not apply', !cardWith(tlSameMonths).includes('different times of year'));
+t('plainKey: gap and trend keys become plain words', plainKey('meanLuminance') === 'overall brightness' && plainKey('trend:verticalShare') === 'share of tall frames over time' && plainKey('weak:subject too small') === 'a recurring problem: subject too small' && plainKey('tag:street') === 'how often "street" appears');
+const cardItems = cardWith(tlSummerAutumn, ['meanLuminance', 'meanSaturation', 'verticalShare', 'dominantColors'].map((k) => ({ action: 'a', why: 'w', basis: { gapKey: k }, userPhotoIds: [], label: 'Measured', confidence: 'high' })));
+t('recipe card never shows internal field names', !/meanLuminance|meanSaturation|verticalShare|dominantColors/.test(cardItems));
+t('steady direction no longer reads "neither toward nor away"', directionText('steady') === 'staying about the same' && !/neither toward nor away/.test(cardWith(tlSummerAutumn)));
+t('card wording for a steady note', cardWith(tlSameMonths, [], [{ text: 'n', direction: 'steady', label: 'Measured', confidence: 'high' }]).includes('Staying about the same'));
 
 out.textContent += `\n${pass} passed, ${fail} failed\n`;
 document.title = fail ? 'FAIL' : 'ALL PASS';

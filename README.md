@@ -47,7 +47,7 @@ What I have tested (details, screenshots and the full recipes are in [`JOURNAL.m
 * **Change over time:** the history comparison ran on those 100 photos with 10 references. I checked its notes by hand against my photos. Four of five held up; the fifth, "morning to night", was a time zone artifact of my camera clock. That is why time of day is now off by default.
 * **Consistency:** two runs on the same photos and references gave the same five history notes (the second added a sixth), and six of seven advice ideas repeated. The confidence label of one item changed between the runs. A third run, after the time-of-day fix, kept the other notes unchanged.
 * **Against a chat assistant:** on 20 photos, a plain question and a question with FrameCoach's rules were both compared with FrameCoach's hand-checked notes. The chat assistant matched fewer of them, and it lost the camera data on upload (it could read it from 4 of 20 files). Its cautious answer was also what exposed the time stamp problem.
-* **Code checks:** 70 automatic tests pass (`/tests.html`).
+* **Code checks:** 80 automatic tests pass (`/tests.html`).
 
 What I have **not** tested, or only weakly:
 
@@ -78,7 +78,7 @@ Optional settings in `.env`: `MODEL_FAST`, `MODEL_STRONG`, `PORT` (default 8000)
 python server.py
 ```
 
-Open http://localhost:8000. Upload your photos in **My photos**, then reference photos and **Generate recipe** in **Reference & recipe**. Open http://localhost:8000/tests.html to run the tests; the page ends with "70 passed, 0 failed".
+Open http://localhost:8000. Upload your photos in **My photos**, then reference photos and **Generate recipe** in **Reference & recipe**. Open http://localhost:8000/tests.html to run the tests; the page ends with "80 passed, 0 failed".
 
 The server only listens on your own computer and holds the API key; the browser never sees it. If you change the code and the page looks unchanged, force-refresh the browser (Ctrl+F5).
 
