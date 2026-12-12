@@ -11,7 +11,7 @@ This is a course project for BUS 43100 (Autumn 2026). It is a working prototype 
 **Live app: https://framecoach.onrender.com**
 
 * The first visit after the app has been idle can take 30 to 60 seconds while the free server wakes up. Please wait and do not refresh.
-* No photos to hand? On the first page press **Load sample photos and references**. It loads 15 example photos and 5 reference photos (all mine) and runs them through the real pipeline (real model calls, about a minute). Then press **Generate recipe**.
+* No photos to hand? On the first page press **Load sample photos and references**. It loads 15 example photos and 5 reference photos (all mine) and runs them through the real pipeline (real model calls). Loading and analysis take about 10 to 20 seconds. Then press **Generate recipe**, which takes about 30 seconds. The whole walk-through takes about a minute; please wait for each step to finish.
 * Using your own photos: JPEG only, and the file must still contain its camera data (EXIF) for the camera statistics and dates. Photos shared through some chat apps have it removed.
 * The model key is kept on the server; you do not need one. Calls are capped per day to limit cost.
 * Automatic checks: https://framecoach.onrender.com/tests.html
