@@ -97,7 +97,12 @@
 
 * The computer had no Node installed, so Claude Code replaced the planned React and TypeScript stack with plain JavaScript and a Python server. My specification said to ask before changing the stack, and it did not ask.
 * The validator checks focal length, aperture, and reference settings by keyword matching, which is weaker than a real meaning check. Since my main promise is that the app never invents settings, this is a risk to test.
-* Only the server startup was confirmed. Image analysis and recipe generation have no# Project Journal: FrameCoach
+* Only the server startup was confirmed. Image analysis and recipe generation have not been run with a real API key.
+
+**Not built yet:** change report, thumbnails, a written profile summary, automated tests.
+
+**Next:** Run the app with a real key and test it.
+
 
 
 ## Week 5 (Oct 26 to Nov 1)
@@ -445,3 +450,10 @@ So the prediction, that my new photos look more like the reference photos than m
 **Update, Dec 11 (later the same day): deployed.** Created the Render service from the blueprint and set the API key in Render's dashboard. Live at https://framecoach.onrender.com. Checked from outside: the page, sample files and test page load (under 2 seconds while awake), and a real photo sent to the live model route came back with a valid description, so the hosted key works. Not yet checked: the full sample run in a browser, and a first visit after the server has slept.
 
 **Browser check, Dec 11:** I ran the sample set on the live site myself: no errors. It was slower than I expected. Loading and analyzing the sample takes about 10 to 20 seconds and generating the recipe about 30 seconds, so a full walk-through is about a minute. I added these times to the README and to the sample box in the app so a grader does not think it has hung.
+**Update, Dec 11 (evening):**
+
+* **Keep-awake monitor.** The free Render server sleeps after about 15 idle minutes, so I set up an UptimeRobot monitor (HTTP check of https://framecoach.onrender.com every 5 minutes). It showed the site up, 100% at the first check. I will pause it after grading. I did this myself in UptimeRobot's dashboard; it runs outside my computer.
+* **Wait times stated.** README and the in-app sample box now say loading and analysis take 10 to 20 seconds and Generate recipe about 30 seconds, about a minute in all (commit a1d6a70).
+* **Journal repair.** In the Week 4 entry one sentence had been cut off and the next heading pasted into it (...have no# Project Journal), since the Nov 4 edit. I restored the original sentence and the two lines after it from the first version of the file (commit 75aef1a). No other text was changed.
+* **Mid-quarter feedback, reread.** The grader's comments (91/100) asked for: (1) testing whether the recommendations help someone, with new photos compared to the references; (2) showing what makes FrameCoach more useful than asking Claude directly, since detailed instructions gave similar results; (3) feedback from a few other photographers on whether they would use the advice; (4) a larger sample and consistency checks; (5) validating the history comparison before adding features; (6) including the weekly journal. Weeks 9 and 10 addressed 1, 2, 4, 5 and 6. Number 3 (other photographers) is not done and is listed as a limit.
+* Started the 3 to 5 page project summary.
